@@ -1994,7 +1994,7 @@
   </style>
   <link rel="stylesheet" href="./assets/vectora-motion-20260519-radical.css" />
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
-  <script src="./assets/vectora-journey.js?v=20260908-2"></script>
+  <script src="./assets/vectora-journey.js?v=20261130-1"></script>
   <style>
     .checker-primary { margin-top: 20px; padding: 24px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
     .checker-primary::before, .checker-primary::after { display: none; }
@@ -2002,6 +2002,7 @@
     .checker-primary .sub { max-width: 660px; margin-bottom: 20px; }
     .checker-primary .trust-tool { border: 0; background: none; box-shadow: none; padding: 0; }
     .checker-empty { padding: 16px 0; color: #c4cbd0; max-width: 720px; }
+    .checker-empty a { color: var(--cyan); text-underline-offset: 3px; }
     .trust-form { grid-template-columns: 165px minmax(0, 1fr) auto; }
     .trust-form > * { min-width: 0; }
     @media (max-width: 640px) {
@@ -2080,7 +2081,7 @@
           <input id="trustInput" class="trust-input" type="text" spellcheck="false" aria-label="Token address or DexScreener market URL" placeholder="Token address or DexScreener market URL" />
           <button id="trustButton" class="btn gold" type="button">Check the token</button>
         </div>
-        <div id="trustIdle" class="checker-empty">A check can identify reported controls and missing evidence. It cannot guarantee safety.</div>
+        <div id="trustIdle" class="checker-empty">A check can identify reported controls and missing evidence. It cannot guarantee safety. <a href="./solana-token-checker.html">How to check a Solana mint and freeze authority</a>.</div>
         <div id="trustResult" class="trust-result"></div>
         <div class="trust-note">
           <div class="trust-help" id="trustHelp">
@@ -2604,7 +2605,7 @@
         network_id: report.network_id,
         network_label: report.network_label,
         address: report.address,
-        level: report.level,
+        level: window.VectoraJourney.assessmentLevel(report.level),
         title: report.title,
         summary: report.summary,
         image_url: report.image_url || '',
@@ -2763,7 +2764,7 @@
       return map[networkLabel] || buildTokenFallback(networkLabel || 'N');
     }
 
-    function renderCard({ title, tone, summary, meta, bullets, links, reasons = [], imageUrl = '', level = 'low', networkLabel = '', watchToken = null }) {
+    function renderCard({ title, tone, summary, meta, bullets, links, reasons = [], imageUrl = '', level = 'unknown', networkLabel = '', watchToken = null }) {
       const display = window.VectoraJourney.displayReport({ title, summary, meta, notes:bullets, reasons, links:Array.isArray(links) ? links : [], image_url:imageUrl });
       ({title, summary, meta, reasons} = display);
       bullets = display.notes;
@@ -2904,17 +2905,25 @@
     }
 
     function renderApiReport(report) {
+      if (report.mode === 'ambiguous') {
+        currentWatchToken = null;
+        const message = window.VectoraJourney.networkChoiceMessage(report);
+        renderTrustResult(`<div class="trust-status-panel" role="status">${window.VectoraJourney.html(message)}</div>`);
+        networkSelect.focus();
+        return;
+      }
       const tokenMeta = (report.meta || []).find((item) => item.label === 'Token');
+      const level = window.VectoraJourney.assessmentLevel(report.level);
       renderCard({
         title: report.title,
-        tone: buildStatusTone(report.level),
+        tone: buildStatusTone(level),
         summary: report.summary,
         meta: report.meta || [],
         reasons: report.reasons || [],
         bullets: report.notes || [],
         links: report.links || [],
         imageUrl: report.image_url || (report.official_vectora_mint === report.address ? OFFICIAL_IMAGE : ''),
-        level: report.level || 'low',
+        level,
         networkLabel: report.network_label || '',
         watchToken: {
           network_id: report.network_id,
