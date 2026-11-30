@@ -842,7 +842,7 @@
   </style>
   <link rel="stylesheet" href="./assets/vectora-motion-20260519-radical.css" />
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
-  <script src="./assets/vectora-journey.js?v=20260908-2"></script>
+  <script src="./assets/vectora-journey.js?v=20261130-1"></script>
 </head>
 <body>
   <main class="wrap">
@@ -1012,6 +1012,7 @@
       const params = new URLSearchParams();
       params.set('network', item?.network_id || 'auto');
       params.set('address', item?.address || '');
+      if (item?.last_report?.receipt_id) params.set('receipt', item.last_report.receipt_id);
       return `./report.html?${params.toString()}`;
     }
 
@@ -1064,7 +1065,7 @@
         network_id: report.network_id,
         network_label: report.network_label,
         address: report.address,
-        level: report.level,
+        level: window.VectoraJourney.assessmentLevel(report.level),
         title: report.title,
         summary: report.summary,
         image_url: report.image_url || '',
@@ -1413,7 +1414,7 @@
                 <li class="history-item">
                   <div class="history-item-head">
                     <div>
-                      <strong>${(entry.level || 'unknown').toUpperCase()} · ${formatDate(entry.checked_at_utc)}</strong>
+                      <strong>${window.VectoraJourney.assessmentLevel(entry.level).toUpperCase()} · ${formatDate(entry.checked_at_utc)}</strong>
                       <div class="history-item-sub">${entry.summary || 'No summary stored.'}</div>
                     </div>
                     <span class="change-badge ${changeClass}">${changeLabel}</span>
@@ -1522,7 +1523,7 @@
       }
       const first = history[0];
       const last = history[history.length - 1];
-      if (!first.assessment_version || first.assessment_version !== last.assessment_version || first.level === 'unknown' || last.level === 'unknown') {
+      if (!first.assessment_version || first.assessment_version !== last.assessment_version || [first,last].some(entry => window.VectoraJourney.assessmentLevel(entry.level) === 'unknown')) {
         return { label: 'Not comparable', className: 'trend-pending' };
       }
       const delta = levelRank(last.level) - levelRank(first.level);
@@ -1545,7 +1546,7 @@
     }
 
     function decisionState(item) {
-      const level = item?.last_report?.level || '';
+      const level = window.VectoraJourney.assessmentLevel(item?.last_report?.level);
       if (level === 'unknown') return {label: 'Evidence incomplete', className: 'decision-watch', text: 'A current assessment could not establish all required evidence.'};
       if (level === 'verified' || level === 'low') {
         return {
@@ -1655,7 +1656,7 @@
       watchlistState.textContent = `${items.length} token${items.length === 1 ? '' : 's'} saved on this device. Showing ${filteredItems.length}.`;
       watchlistGrid.innerHTML = filteredItems.map(({ item, watchKey }) => {
         const report = item.last_report || {};
-        const level = report.level || 'unknown';
+        const level = window.VectoraJourney.assessmentLevel(report.level);
         const title = report.title || item.title || item.token_label || 'Watched token';
         const summary = report.summary || item.summary || 'No cached trust report yet. Refresh to fetch a fresh report now.';
         const imageUrl = report.image_url || item.image_url || '';
@@ -1663,6 +1664,8 @@
         const trend = trendState(item);
         const decision = decisionState(item);
         const historyCount = getReportHistory(item).length;
+        const reportUrl = buildReportUrl(item);
+        const shareLabel = report.receipt_id ? 'Share saved receipt' : 'Share fresh lookup link';
         const scheduled = item.scheduled_requested || scheduledWatchKeys.has(buildWatchKey(item.network_id, item.address));
         return `
           <article class="card">
@@ -1677,7 +1680,7 @@
               <div class="status-stack">
                 <div class="card-tools">
                   <button class="icon-btn" type="button" data-refresh-key="${watchKey}" aria-label="Refresh token report" title="Refresh token report">${refreshIconHtml()}</button>
-                  <button class="share-btn" type="button" data-share-url="${buildReportUrl(item)}" aria-label="Share token report" title="Share token report">${shareIconHtml()}</button>
+                  <button class="share-btn" type="button" data-share-url="${reportUrl}" aria-label="${shareLabel}" title="${shareLabel}">${shareIconHtml()}</button>
                 </div>
                 <div class="status-badge ${badgeClass(level)}">${level}</div>
                 ${scheduled ? '<div class="change-badge scheduled-badge">Scheduled</div>' : ''}
@@ -1698,6 +1701,7 @@
             ${renderReasons(item)}
             ${renderLinks(item)}
             <div class="actions">
+              <a class="btn" href="${reportUrl}">${report.receipt_id ? 'Open saved receipt' : 'Run a fresh check'}</a>
               <a class="btn" href="${buildUpdatesUrl(item)}">Open Updates Desk</a>
               ${monitorQueueReady ? `<button class="btn" type="button" data-request-monitoring-key="${watchKey}" ${scheduled ? 'disabled' : ''}>${scheduled ? 'Scheduled' : 'Request scheduled monitoring'}</button>` : ''}
               <button class="btn" type="button" data-copy-manifest-key="${watchKey}">Copy Manifest Entry</button>
@@ -1706,7 +1710,7 @@
             <div class="meta-line" style="margin-top: 10px;">Snapshots stored: ${historyCount}</div>
             ${changeState.time ? `<div class="meta-line" style="margin-top: 10px;">Change status updated: ${formatDate(changeState.time)}</div>` : ''}
             <div class="meta-line" style="margin-top: 10px;">Last checked: ${formatDate(item.last_checked_at_utc || report.checked_at_utc)}</div>
-            ${item.last_error ? `<div class="state" style="margin-top: 10px; color: var(--warn-strong); border-color: rgba(255, 191, 208, 0.3);">${item.last_error}</div>` : ''}
+            ${item.last_error ? `<div class="state" style="margin-top: 10px; color: var(--warn-strong); border-color: rgba(255, 191, 208, 0.3);">${window.VectoraJourney.html(item.last_error)}</div>` : ''}
           </article>
         `;
       }).join('');
@@ -1730,6 +1734,9 @@
         const payload = await response.json();
         if (!response.ok || !payload.ok || !payload.report) {
           throw new Error(payload.error || 'Trust report unavailable.');
+        }
+        if (payload.report.mode === 'ambiguous') {
+          throw new Error(window.VectoraJourney.networkChoiceMessage(payload.report));
         }
         const nextReport = compactReport(payload.report);
         item.previous_report = item.last_report?.address ? item.last_report : previousSnapshot(item);

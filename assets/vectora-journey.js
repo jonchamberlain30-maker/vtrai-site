@@ -79,8 +79,15 @@
   function safeUrl(value) {
     try { const url = new URL(value); return url.protocol === 'https:' ? html(url.href) : ''; } catch { return ''; }
   }
+  function assessmentLevel(level) {
+    return ['verified', 'low', 'medium', 'high'].includes(level) ? level : 'unknown';
+  }
+  function networkChoiceMessage(report) {
+    const matches = Array.isArray(report.notes) ? report.notes.join(' ') : '';
+    return ['This address matches multiple networks.', matches, 'Select the intended network and check again.'].filter(Boolean).join(' ');
+  }
   function displayReport(report) {
-    return {...report, title:html(report.title), summary:html(report.summary), image_url:safeUrl(report.image_url),
+    return {...report, level:assessmentLevel(report.level), title:html(report.title), summary:html(report.summary), image_url:safeUrl(report.image_url),
       meta:(report.meta || []).map(item=>({label:html(item.label),value:html(item.value)})),
       reasons:(report.reasons || []).map(item=>({label:html(item.label),text:html(item.text)})),
       notes:(report.notes || []).map(html),
@@ -148,5 +155,5 @@
     }, {threshold:0.25});
     document.querySelectorAll('[data-saved-item]').forEach(el => observer.observe(el));
   }
-  window.VectoraJourney = { track, begin, source, html, safeUrl, displayReport, comparisonIssue, comparisonEligibility, controlComparison, measurementSelfCheck, observeSaved };
+  window.VectoraJourney = { track, begin, source, html, safeUrl, assessmentLevel, networkChoiceMessage, displayReport, comparisonIssue, comparisonEligibility, controlComparison, measurementSelfCheck, observeSaved };
 })();

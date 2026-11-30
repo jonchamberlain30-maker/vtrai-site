@@ -583,7 +583,7 @@
   </style>
   <link rel="stylesheet" href="./assets/vectora-motion-20260519-radical.css" />
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
-  <script src="./assets/vectora-journey.js?v=20260908-2"></script>
+  <script src="./assets/vectora-journey.js?v=20261130-1"></script>
   <style>
     .hero { padding: 20px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
     .hero h1 { font-size: 28px; letter-spacing: 0; }
@@ -641,7 +641,7 @@
       <details id="freshCheckForm" open>
       <summary>Run a fresh check</summary>
       <div class="report-form">
-        <select id="networkSelect" class="select">
+        <select id="networkSelect" class="select" aria-label="Token network">
           <option value="auto">Auto detect</option>
           <option value="solana">Solana</option>
           <option value="1">Ethereum</option>
@@ -651,7 +651,7 @@
           <option value="137">Polygon</option>
           <option value="10">Optimism</option>
         </select>
-        <input id="reportInput" class="input" type="text" spellcheck="false" placeholder="Paste token mint or contract address" />
+        <input id="reportInput" class="input" type="text" spellcheck="false" aria-label="Token address or DexScreener URL" placeholder="Token address or DexScreener URL" />
         <button id="openReportButton" class="btn gold" type="button">Check now</button>
       </div>
       </details>
@@ -662,7 +662,7 @@
       </div>
     </section>
 
-    <section id="reportState" class="state">Paste a token address above or open this page with `?network=...&address=...`.</section>
+    <section id="reportState" class="state" role="status">Paste a token address or a DexScreener URL, then select Check now.</section>
     <section id="reportShell" class="report-shell"></section>
 
     <section class="gecko-strip" aria-label="Official pool status">
@@ -750,25 +750,16 @@
       return entry ? String(entry.value || '').trim() : '';
     }
 
-    function reasonText(report) {
-      return (report.reasons || []).map((item) => `${item.label || ''} ${item.text || ''}`.trim().toLowerCase()).join(' ');
-    }
-
     function buildQuickSummary(report) {
-      const reasonsBlob = reasonText(report);
       const topLiquidity = metaValue(report, 'Top liquidity');
       const officialRoute = report.identity?.status === 'official_match'
         ? 'Matches the official Vectora contract published across the canonical launch routes.'
         : 'Use the proof links below to verify the contract, socials, and trading route before acting.';
 
-      let controlRisk = report.level === 'unknown' ? 'Evidence is incomplete. Missing fields do not establish that controls are absent.' : 'Review reported controls and evidence gaps below.';
-      if (report.level === 'high') {
-        controlRisk = 'High caution: control or trading restrictions need manual review before any trade.';
-      } else if (report.level === 'medium') {
-        controlRisk = 'Medium caution: at least one control or ownership risk was detected and should be checked closely.';
-      } else if (reasonsBlob.includes('owner') || reasonsBlob.includes('mint authority') || reasonsBlob.includes('freeze authority') || reasonsBlob.includes('upgrade')) {
-        controlRisk = 'One or more control privileges were observed; review the reasons section before proceeding.';
-      }
+      const authorityNotes = (report.notes || []).filter(note => /^(mint authority|freeze authority):/i.test(note));
+      const controlRisk = authorityNotes.length
+        ? authorityNotes.join(' ')
+        : 'See the individual control findings and evidence gaps below.';
 
       let liquidityContext = topLiquidity && topLiquidity !== 'Unknown'
         ? `Observed top liquidity: ${topLiquidity}. Cross-check the venue and pair before trading.`
@@ -905,7 +896,7 @@
         network_id: report.network_id,
         network_label: report.network_label,
         address: report.address,
-        level: report.level,
+        level: window.VectoraJourney.assessmentLevel(report.level),
         title: report.title,
         summary: report.summary,
         image_url: report.image_url || '',
@@ -1029,6 +1020,8 @@
     }
 
     function setReportState(message) {
+      currentWatchToken = null;
+      copyLinkButton.disabled = true;
       reportState.textContent = message;
       reportState.style.display = 'block';
       reportShell.classList.remove('ready');
@@ -1220,6 +1213,12 @@
         }
         reportInput.value = payload.report.address;
         networkSelect.value = payload.report.network_id;
+        if (payload.report.mode === 'ambiguous') {
+          setReportState(window.VectoraJourney.networkChoiceMessage(payload.report));
+          document.getElementById('freshCheckForm').open = true;
+          networkSelect.focus();
+          return;
+        }
         renderReport(payload.report);
       } catch (error) {
         trackEvent('report_lookup_failed', {
