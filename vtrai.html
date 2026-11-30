@@ -133,7 +133,7 @@
       background: var(--card);
       box-shadow: 0 18px 50px rgba(0,0,0,0.20);
     }
-    .mark img { width: 100%; display: block; }
+    .mark img { width: 100%; height: auto; display: block; }
     .panel, .fact, .route {
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -215,7 +215,10 @@
         </div>
       </div>
       <div class="mark">
-        <img src="./assets/nano banana-vtrai-token-new.png" alt="Vectora VTRAI token mark" loading="eager" decoding="async" />
+        <picture>
+          <source type="image/webp" srcset="./assets/vectora-token-mark.webp" />
+          <img src="./assets/nano banana-vtrai-token-new.png" width="1024" height="1024" alt="Vectora VTRAI token mark" loading="eager" decoding="async" />
+        </picture>
       </div>
     </section>
 

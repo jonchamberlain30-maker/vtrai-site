@@ -341,40 +341,12 @@
       background: rgba(18, 30, 52, 0.72);
       font-size: 0.82rem;
     }
-    .quick-check {
-      margin-top: 16px;
-      max-width: 680px;
-    }
-    .quick-check label {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--ink);
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-    .quick-check-row {
-      display: flex;
-      gap: 8px;
-    }
-    .quick-check input {
-      min-width: 0;
-      flex: 1;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 11px 12px;
-      background: rgba(8, 15, 30, 0.8);
-      color: var(--ink);
-      font: inherit;
-    }
-    .quick-check button {
-      border: 0;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .quick-check-help {
-      margin: 7px 0 0;
-      font-size: 0.82rem;
-    }
+    .quick-check { margin-top: 16px; max-width: 680px; }
+    .quick-check label { display: block; margin-bottom: 7px; color: var(--ink); font-size: 0.88rem; font-weight: 700; }
+    .quick-check-row { display: flex; gap: 8px; }
+    .quick-check input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; background: rgba(8, 15, 30, 0.8); color: var(--ink); font: inherit; }
+    .quick-check button { border: 0; cursor: pointer; white-space: nowrap; }
+    .quick-check-help { margin: 7px 0 0; font-size: 0.82rem; }
     .cta {
       margin-top: 14px;
       display: flex;
@@ -424,8 +396,7 @@
     .guide-visual img {
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
+      height: auto;
     }
     .guide-visual figcaption {
       margin: 0;
@@ -539,7 +510,10 @@
         <p id="dexRedFlagsCheckHelp" class="quick-check-help" aria-live="polite">A pair identifies the market. Use the token address to check the asset.</p>
       </form>
       <figure class="guide-visual">
-        <img src="./assets/dexscreener-red-flags-field-guide-20260830.png" width="1792" height="1024" alt="A price chart leading to a token verification panel for identity, source, liquidity, and controls" fetchpriority="low" />
+        <picture>
+          <source type="image/webp" srcset="./assets/dexscreener-field-guide.webp" />
+          <img src="./assets/dexscreener-red-flags-field-guide-20260830.png" width="1672" height="941" alt="A price chart leading to a token verification panel for identity, source, liquidity, and controls" fetchpriority="high" />
+        </picture>
         <figcaption>A chart can show activity. It cannot establish that the asset, source, route, and controls are the ones you intended to trust.</figcaption>
       </figure>
       <div class="cta">
