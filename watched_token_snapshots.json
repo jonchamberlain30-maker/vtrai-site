@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-30 08:45:00 UTC",
-  "generated_at_iso": "2026-11-30T08:45:00Z",
+  "generated_at_utc": "2026-12-01 08:45:01 UTC",
+  "generated_at_iso": "2026-12-01T08:45:01Z",
   "count": 2,
   "ok_count": 2,
   "unavailable_count": 0,
@@ -12,9 +12,9 @@
       "label": "Vectora (VTRAI)",
       "status": "ok",
       "latest": {
-        "snapshot_date": "2026-11-30",
-        "timestamp_utc": "2026-11-30 08:45:00 UTC",
-        "checked_at_utc": "2026-11-30T08:45:01.528Z",
+        "snapshot_date": "2026-12-01",
+        "timestamp_utc": "2026-12-01 08:45:01 UTC",
+        "checked_at_utc": "2026-12-01T08:35:02.885Z",
         "network_id": "solana",
         "network_label": "Solana",
         "address": "Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J",
@@ -88,6 +88,82 @@
         ]
       },
       "history": [
+        {
+          "snapshot_date": "2026-12-01",
+          "timestamp_utc": "2026-12-01 08:45:01 UTC",
+          "checked_at_utc": "2026-12-01T08:35:02.885Z",
+          "network_id": "solana",
+          "network_label": "Solana",
+          "address": "Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J",
+          "level": "unknown",
+          "title": "Insufficient evidence",
+          "summary": "A limited assessment of reported authorities, transfer controls and exact-market evidence. Unknown fields remain unknown; this is not a safety guarantee.",
+          "image_url": "https://getvectora.ai/assets/vtrai-token-mark-128.png",
+          "meta": [
+            {
+              "label": "Network",
+              "value": "Solana"
+            },
+            {
+              "label": "Token",
+              "value": "Vectora (VTRAI)"
+            },
+            {
+              "label": "Supply",
+              "value": "1,000,000,000"
+            },
+            {
+              "label": "Top liquidity",
+              "value": "Unknown"
+            },
+            {
+              "label": "Top venue",
+              "value": "Unknown"
+            },
+            {
+              "label": "Metadata mutable",
+              "value": "Yes"
+            },
+            {
+              "label": "Identity",
+              "value": "Official Vectora mint match; not a risk endorsement"
+            }
+          ],
+          "reasons": [
+            {
+              "label": "Metadata mutability",
+              "text": "Mutable."
+            },
+            {
+              "label": "Evidence gaps",
+              "text": "Not established: Exact market liquidity. Missing evidence is not a clean result."
+            }
+          ],
+          "notes": [
+            "Mint authority: Reported revoked.",
+            "Freeze authority: Reported revoked.",
+            "Metadata mutability: Mutable.",
+            "Non-transferable: Not flagged by the source.",
+            "Disclosure: Vectora operates this checker and publishes VTRAI. The mint match does not override this risk assessment."
+          ],
+          "links": [
+            {
+              "label": "Open explorer",
+              "url": "https://solscan.io/token/Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J"
+            },
+            {
+              "label": "Search on DexScreener",
+              "url": "https://dexscreener.com/search?q=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J"
+            },
+            {
+              "label": "Open Raydium route",
+              "url": "https://raydium.io/swap/?inputMint=sol&outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J"
+            }
+          ],
+          "change_summary": [
+            "No material trust change since the last snapshot."
+          ]
+        },
         {
           "snapshot_date": "2026-11-30",
           "timestamp_utc": "2026-11-30 08:45:00 UTC",
@@ -1107,87 +1183,6 @@
             "New watch item: Metadata mutability.",
             "Reason changed for Evidence gaps."
           ]
-        },
-        {
-          "snapshot_date": "2026-11-17",
-          "timestamp_utc": "2026-11-17 08:45:05 UTC",
-          "checked_at_utc": "2026-11-17T08:45:13.033Z",
-          "network_id": "solana",
-          "network_label": "Solana",
-          "address": "Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J",
-          "level": "unknown",
-          "title": "Insufficient evidence",
-          "summary": "Partial report: the security provider is unavailable. Mint and freeze authorities were read from finalized Solana state. Broader security checks remain unavailable.",
-          "image_url": "https://gateway.pinata.cloud/ipfs/bafkreibzxv4647xaqvviwyatb7zk6orh6ldsvwnfkaz465unj4pvlbffva",
-          "meta": [
-            {
-              "label": "Evidence source",
-              "value": "Partial: finalized Solana slot 470471423"
-            },
-            {
-              "label": "Network",
-              "value": "Solana"
-            },
-            {
-              "label": "Token",
-              "value": "Unknown (?)"
-            },
-            {
-              "label": "Supply",
-              "value": "Unknown"
-            },
-            {
-              "label": "Top liquidity",
-              "value": "Unknown"
-            },
-            {
-              "label": "Top venue",
-              "value": "Unknown"
-            },
-            {
-              "label": "Metadata mutable",
-              "value": "Unknown"
-            },
-            {
-              "label": "Identity",
-              "value": "Official Vectora mint match; not a risk endorsement"
-            }
-          ],
-          "reasons": [
-            {
-              "label": "Evidence gaps",
-              "text": "Not established: Metadata mutability, Non-transferable, Exact market liquidity. Missing evidence is not a clean result."
-            }
-          ],
-          "notes": [
-            "Limited fallback: finalized Solana slot 470471423. GoPlus security coverage is unavailable; this report does not establish safety or sellability.",
-            "Mint authority: Reported revoked.",
-            "Freeze authority: Reported revoked.",
-            "Metadata mutability: unknown; source did not establish this finding.",
-            "Non-transferable: unknown; source did not establish this finding.",
-            "Disclosure: Vectora operates this checker and publishes VTRAI. The mint match does not override this risk assessment."
-          ],
-          "links": [
-            {
-              "label": "Open explorer",
-              "url": "https://solscan.io/token/Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J"
-            },
-            {
-              "label": "Search on DexScreener",
-              "url": "https://dexscreener.com/search?q=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J"
-            },
-            {
-              "label": "Open Raydium route",
-              "url": "https://raydium.io/swap/?inputMint=sol&outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J"
-            }
-          ],
-          "change_summary": [
-            "Supply changed from 1,000,000,000 to Unknown.",
-            "Metadata mutable changed from Yes to Unknown.",
-            "Token changed from Vectora (VTRAI) to Unknown (?).",
-            "Reason changed for Evidence gaps.",
-            "Prior watch item cleared: Metadata mutability."
-          ]
         }
       ]
     },
@@ -1198,16 +1193,16 @@
       "label": "USD Coin (USDC)",
       "status": "ok",
       "latest": {
-        "snapshot_date": "2026-11-30",
-        "timestamp_utc": "2026-11-30 08:45:00 UTC",
-        "checked_at_utc": "2026-11-30T08:45:02.177Z",
+        "snapshot_date": "2026-12-01",
+        "timestamp_utc": "2026-12-01 08:45:01 UTC",
+        "checked_at_utc": "2026-12-01T08:45:02.424Z",
         "network_id": "1",
         "network_label": "Ethereum",
         "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
         "level": "unknown",
         "title": "Insufficient evidence",
         "summary": "A limited assessment of reported controls and trading restrictions. Unknown fields remain unknown; this is not a safety guarantee.",
-        "image_url": "https://cdn.dexscreener.com/cms/images/https%3A%2F%2Fcoin-images.coingecko.com%2Fcoins%2Fimages%2F6319%2Flarge%2FUSDC.png%3F1769615602?width=800&height=800&quality=95&format=auto",
+        "image_url": null,
         "meta": [
           {
             "label": "Network",
@@ -1219,15 +1214,15 @@
           },
           {
             "label": "Supply",
-            "value": "45,086,639,880.56"
+            "value": "45,116,507,964.29"
           },
           {
             "label": "Top liquidity",
-            "value": "$134,980,147"
+            "value": "Unknown"
           },
           {
             "label": "Top venue",
-            "value": "curve / 0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7-0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48-0xdAC17F958D2ee523a2206206994597C13D831ec7"
+            "value": "Unknown"
           },
           {
             "label": "Open source",
@@ -1245,7 +1240,7 @@
           },
           {
             "label": "Evidence gaps",
-            "text": "Not established: Sell restriction, Owner control, Transfer tax. Missing evidence is not a clean result."
+            "text": "Not established: Sell restriction, Owner control, Transfer tax, Exact market liquidity. Missing evidence is not a clean result."
           }
         ],
         "notes": [
@@ -1267,19 +1262,93 @@
           {
             "label": "Search on DexScreener",
             "url": "https://dexscreener.com/search?q=0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
-          },
-          {
-            "label": "Open top pair",
-            "url": "https://dexscreener.com/ethereum/0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48-0xdac17f958d2ee523a2206206994597c13d831ec7"
           }
         ],
         "change_summary": [
-          "Supply changed from 45,025,310,368.27 to 45,086,639,880.56.",
-          "Top venue changed from Unknown to curve / 0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7-0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48-0xdAC17F958D2ee523a2206206994597C13D831ec7.",
+          "Supply changed from 45,086,639,880.56 to 45,116,507,964.29.",
+          "Top venue changed from curve / 0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7-0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48-0xdAC17F958D2ee523a2206206994597C13D831ec7 to Unknown.",
           "Reason changed for Evidence gaps."
         ]
       },
       "history": [
+        {
+          "snapshot_date": "2026-12-01",
+          "timestamp_utc": "2026-12-01 08:45:01 UTC",
+          "checked_at_utc": "2026-12-01T08:45:02.424Z",
+          "network_id": "1",
+          "network_label": "Ethereum",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "level": "unknown",
+          "title": "Insufficient evidence",
+          "summary": "A limited assessment of reported controls and trading restrictions. Unknown fields remain unknown; this is not a safety guarantee.",
+          "image_url": null,
+          "meta": [
+            {
+              "label": "Network",
+              "value": "Ethereum"
+            },
+            {
+              "label": "Token",
+              "value": "USD Coin (USDC)"
+            },
+            {
+              "label": "Supply",
+              "value": "45,116,507,964.29"
+            },
+            {
+              "label": "Top liquidity",
+              "value": "Unknown"
+            },
+            {
+              "label": "Top venue",
+              "value": "Unknown"
+            },
+            {
+              "label": "Open source",
+              "value": "Yes"
+            },
+            {
+              "label": "Identity",
+              "value": "Project affiliation not established"
+            }
+          ],
+          "reasons": [
+            {
+              "label": "Upgrade control",
+              "text": "Proxy pattern detected."
+            },
+            {
+              "label": "Evidence gaps",
+              "text": "Not established: Sell restriction, Owner control, Transfer tax, Exact market liquidity. Missing evidence is not a clean result."
+            }
+          ],
+          "notes": [
+            "Honeypot signal: Not flagged by the source.",
+            "Upgrade control: Proxy pattern detected.",
+            "Buy restriction: Not flagged by the source.",
+            "Sell restriction: unknown; source did not establish this finding.",
+            "Contract visibility: reported open source.",
+            "Owner control: unknown; no owner address established.",
+            "Buy tax: 0%.",
+            "Sell tax: 0%.",
+            "Transfer tax: unknown."
+          ],
+          "links": [
+            {
+              "label": "Open explorer",
+              "url": "https://etherscan.io/token/0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+            },
+            {
+              "label": "Search on DexScreener",
+              "url": "https://dexscreener.com/search?q=0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+            }
+          ],
+          "change_summary": [
+            "Supply changed from 45,086,639,880.56 to 45,116,507,964.29.",
+            "Top venue changed from curve / 0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7-0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48-0xdAC17F958D2ee523a2206206994597C13D831ec7 to Unknown.",
+            "Reason changed for Evidence gaps."
+          ]
+        },
         {
           "snapshot_date": "2026-11-30",
           "timestamp_utc": "2026-11-30 08:45:00 UTC",
@@ -2292,82 +2361,6 @@
           ],
           "change_summary": [
             "Supply changed from 46,339,041,023.72 to 46,190,735,579.66."
-          ]
-        },
-        {
-          "snapshot_date": "2026-11-07",
-          "timestamp_utc": "2026-11-07 08:45:00 UTC",
-          "checked_at_utc": "2026-11-07T08:45:01.764Z",
-          "network_id": "1",
-          "network_label": "Ethereum",
-          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-          "level": "unknown",
-          "title": "Insufficient evidence",
-          "summary": "A limited assessment of reported controls and trading restrictions. Unknown fields remain unknown; this is not a safety guarantee.",
-          "image_url": null,
-          "meta": [
-            {
-              "label": "Network",
-              "value": "Ethereum"
-            },
-            {
-              "label": "Token",
-              "value": "USD Coin (USDC)"
-            },
-            {
-              "label": "Supply",
-              "value": "46,339,041,023.72"
-            },
-            {
-              "label": "Top liquidity",
-              "value": "Unknown"
-            },
-            {
-              "label": "Top venue",
-              "value": "Unknown"
-            },
-            {
-              "label": "Open source",
-              "value": "Yes"
-            },
-            {
-              "label": "Identity",
-              "value": "Project affiliation not established"
-            }
-          ],
-          "reasons": [
-            {
-              "label": "Upgrade control",
-              "text": "Proxy pattern detected."
-            },
-            {
-              "label": "Evidence gaps",
-              "text": "Not established: Sell restriction, Owner control, Transfer tax, Exact market liquidity. Missing evidence is not a clean result."
-            }
-          ],
-          "notes": [
-            "Honeypot signal: Not flagged by the source.",
-            "Upgrade control: Proxy pattern detected.",
-            "Buy restriction: Not flagged by the source.",
-            "Sell restriction: unknown; source did not establish this finding.",
-            "Contract visibility: reported open source.",
-            "Owner control: unknown; no owner address established.",
-            "Buy tax: 0%.",
-            "Sell tax: 0%.",
-            "Transfer tax: unknown."
-          ],
-          "links": [
-            {
-              "label": "Open explorer",
-              "url": "https://etherscan.io/token/0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
-            },
-            {
-              "label": "Search on DexScreener",
-              "url": "https://dexscreener.com/search?q=0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
-            }
-          ],
-          "change_summary": [
-            "Supply changed from 46,361,278,515.12 to 46,339,041,023.72."
           ]
         }
       ]
