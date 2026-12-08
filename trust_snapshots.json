@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-08 08:35:08 UTC",
-  "generated_at_iso": "2026-12-08T08:35:08Z",
+  "generated_at_utc": "2026-12-08 18:29:44 UTC",
+  "generated_at_iso": "2026-12-08T18:29:44Z",
   "status": "ok",
   "subject": {
     "label": "Vectora (VTRAI)",
@@ -9,8 +9,8 @@
   },
   "latest": {
     "snapshot_date": "2026-12-08",
-    "timestamp_utc": "2026-12-08 08:35:08 UTC",
-    "checked_at_utc": "2026-12-08T08:35:10.710Z",
+    "timestamp_utc": "2026-12-08 18:29:44 UTC",
+    "checked_at_utc": "2026-12-08T18:29:46.701Z",
     "network_id": "solana",
     "network_label": "Solana",
     "address": "Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J",
@@ -86,8 +86,8 @@
   "items": [
     {
       "snapshot_date": "2026-12-08",
-      "timestamp_utc": "2026-12-08 08:35:08 UTC",
-      "checked_at_utc": "2026-12-08T08:35:10.710Z",
+      "timestamp_utc": "2026-12-08 18:29:44 UTC",
+      "checked_at_utc": "2026-12-08T18:29:46.701Z",
       "network_id": "solana",
       "network_label": "Solana",
       "address": "Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J",
