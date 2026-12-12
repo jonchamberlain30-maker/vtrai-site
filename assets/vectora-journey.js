@@ -34,7 +34,7 @@
   function emit(name, values = {}) {
     const payload = {
       journey_id: journeyId, attempt_id: attempt?.id || '', attempt_kind: attempt?.kind || '',
-      acquisition_source: source, measurement_version: '2026-09-07.3',
+      acquisition_source: source, measurement_version: '2026-12-12.1',
       completeness_state:'unknown',comparison_state:'not_applicable',...values, traffic_class: trafficClass,
     };
     window.VectoraLifecycle?.record(name,payload);
@@ -46,7 +46,7 @@
   function begin(kind) {
     attempt = { id: id(), kind, completed: false };
     emit('journey_attempt_started');
-    emit('check_started');
+    if (kind !== 'shared_receipt') emit('check_started');
   }
   function track(name, values = {}) {
     if (name === 'token_check_submitted') begin('new_check');
@@ -55,7 +55,7 @@
     const completion = ['token_report_rendered', 'watchlist_token_refreshed'].includes(name);
     if (completion && attempt?.completed) return;
     emit(name, values);
-    if (name === 'token_report_rendered') emit('report_rendered', values);
+    if (name === 'token_report_rendered' && attempt?.kind !== 'shared_receipt') emit('report_rendered', values);
     if (completion && attempt && values.mode !== 'ambiguous') {
       attempt.completed = true;
       emit('journey_attempt_completed', values);
@@ -67,7 +67,10 @@
         if (attempt.kind === 'recheck') savedAction('recheck', values);
       }
     }
-    if (['token_check_failed', 'report_lookup_failed', 'watchlist_token_refresh_failed'].includes(name)) { emit('journey_attempt_failed', values); emit('check_failed', values); }
+    if (['token_check_failed', 'report_lookup_failed', 'watchlist_token_refresh_failed'].includes(name)) {
+      emit('journey_attempt_failed', values);
+      emit(attempt?.kind === 'shared_receipt' ? 'journey_receipt_failed' : 'check_failed', values);
+    }
     if (name === 'watchlist_add') emit('journey_token_saved', values);
     if (name === 'watchlist_remove' && values.mint) {
       try { localStorage.removeItem(`vectora_retention:${values.network}:${values.mint}`); } catch {}
