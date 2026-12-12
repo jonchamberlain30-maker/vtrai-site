@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="VGwsr6WslzYIC7IC5MMwNFu19gLNROlnyDVxLLW8OTI" />
-  <meta name="description" content="Check token controls and exact-market evidence with Vectora. Save a timestamped report, see missing data, and return to compare changes. No wallet connection required." />
+  <meta name="description" content="Check a Solana mint or EVM contract for token controls and liquidity. Inspect sources, save a timestamped report and compare changes later. No wallet needed." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#050912" />
   <link rel="canonical" href="https://getvectora.ai/" />
   <link rel="icon" type="image/png" href="https://getvectora.ai/assets/vtrai-token-mark-128.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vectora" />
-  <meta property="og:title" content="Vectora | Free Token Checks and Evidence Reports" />
+  <meta property="og:title" content="Free Token Checker for Solana, Ethereum &amp; Base | Vectora" />
   <meta property="og:description" content="Check token controls, inspect evidence gaps and save a timestamped receipt. Free checks without a wallet connection." />
   <meta property="og:url" content="https://getvectora.ai/" />
   <meta property="og:image" content="https://getvectora.ai/assets/vtrai-x-header-2026-03-28-fast.jpg" />
   <meta property="og:image:alt" content="Vectora token trust checks and watchlists" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vectora | Free Token Checks and Evidence Reports" />
+  <meta name="twitter:title" content="Free Token Checker for Solana, Ethereum &amp; Base | Vectora" />
   <meta name="twitter:description" content="Check token controls, inspect evidence gaps and save a timestamped receipt. Free checks without a wallet connection." />
   <meta name="twitter:image" content="https://getvectora.ai/assets/vtrai-x-header-2026-03-28-fast.jpg" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YFD45VCN8J"></script>
@@ -54,10 +54,10 @@
         "https://x.com/VectoraAI",
         "https://t.me/vectorasignal"
       ],
-      "description": "Vectora AI publishes VTRAI token verification, official mint references, route checks, public proof, and crypto safety guides."
+      "description": "Vectora provides free token checks, evidence reports and a browser watchlist for repeat research."
     }
   </script>
-  <title>Vectora | Free Token Checks and Evidence Reports</title>
+  <title>Free Token Checker for Solana, Ethereum &amp; Base | Vectora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -2002,6 +2002,16 @@
     .checker-primary .sub { max-width: 660px; margin-bottom: 20px; }
     .checker-primary .trust-tool { border: 0; background: none; box-shadow: none; padding: 0; }
     .checker-empty { padding: 16px 0; color: #c4cbd0; max-width: 720px; }
+    #trust-check { scroll-margin-top: 100px; }
+    .research-paths { display:flex; gap: 6px 24px; flex-wrap:wrap; margin-bottom: 12px; }
+    .research-paths a, .research-feedback a { color: var(--cyan); text-underline-offset: 4px; }
+    .research-paths a { padding: 6px 0; }
+    .research-feedback { margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font-size: .96rem; line-height:1.55; }
+    .research-feedback a { font-weight:700; }
+    .research-sample { max-width: 690px; padding: 4px 0 6px; line-height:1.55; }
+    .research-sample summary { cursor:pointer; padding:8px 0; color:var(--ink); font-weight:700; }
+    .research-sample p { margin:6px 0; }
+    .research-sample a { display:inline-block; padding:5px 0; }
     .checker-empty a { color: var(--cyan); text-underline-offset: 3px; }
     .trust-form { grid-template-columns: 165px minmax(0, 1fr) auto; }
     .trust-form > * { min-width: 0; }
@@ -2064,8 +2074,8 @@
     </div>
 
     <section id="trust-check" class="checker checker-primary">
-      <h1>Check the token. See the evidence.</h1>
-      <p class="sub">Free token checks, source-backed findings and saved reports. No wallet connection required.</p>
+      <h1>Who controls this token?</h1>
+      <p class="sub">Check mint and freeze permissions on Solana or look up an EVM contract. See available liquidity and save a dated report. Free, no wallet needed.</p>
       <div class="trust-tool">
         <div class="trust-form">
           <select id="networkSelect" class="trust-select" aria-label="Token network">
@@ -2078,17 +2088,29 @@
             <option value="137">Polygon</option>
             <option value="10">Optimism</option>
           </select>
-          <input id="trustInput" class="trust-input" type="text" spellcheck="false" aria-label="Token address or DexScreener market URL" placeholder="Token address or DexScreener market URL" />
-          <button id="trustButton" class="btn gold" type="button">Check the token</button>
+          <input id="trustInput" class="trust-input" type="text" spellcheck="false" aria-label="Token address or DexScreener market URL" autocomplete="off" autocapitalize="none" placeholder="Paste mint, contract or DexScreener URL" />
+          <button id="trustButton" class="btn gold" type="button">Check token</button>
         </div>
-        <div id="trustIdle" class="checker-empty">A check can identify reported controls and missing evidence. It cannot guarantee safety. <a href="./solana-token-checker.html">How to check a Solana mint and freeze authority</a>.</div>
-        <div id="trustResult" class="trust-result"></div>
+        <div id="trustIdle" class="checker-empty">
+          <div class="research-paths">
+            <a href="./solana-token-checker.html#compare-mints">Compare two Solana addresses</a>
+            <a href="./solana-token-checker.html#authority-evidence">Read mint and freeze permissions</a>
+          </div>
+          <details class="research-sample">
+            <summary>See an example report for wrapped SOL</summary>
+            <p>12 September 2026 · Finalized slot 446411181</p>
+            <p>The mint showed no mint or freeze authority. The security provider was unavailable, so the overall report was incomplete.</p>
+            <a href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example">Walk through the saved evidence</a>
+          </details>
+          <small>Only use public addresses. A check cannot establish that a token is safe.</small>
+        </div>
+        <div id="trustResult" class="trust-result" aria-live="polite"></div>
         <div class="trust-note">
           <div class="trust-help" id="trustHelp">
             <span class="trust-help-label">Coverage</span>
             <button class="trust-help-button" id="trustHelpButton" type="button" aria-expanded="false" aria-controls="trustHelpPanel">?</button>
             <div class="trust-help-panel" id="trustHelpPanel">
-              Supported now: Solana, Ethereum, Base, BNB Chain, Arbitrum, Polygon, and Optimism. Auto detect works for Solana and will sweep the common EVM set when a `0x...` contract is pasted. The long-term job is trust-change monitoring and alerts, not just static checks.
+              Supported now: Solana, Ethereum, Base, BNB Chain, Arbitrum, Polygon, and Optimism. For a contract beginning with 0x, select the network if you know it. The same address can exist on multiple chains.
             </div>
           </div>
         </div>
@@ -2098,8 +2120,8 @@
     <section class="vectora-journey reveal" id="how-it-works" aria-label="How Vectora works">
       <div class="journey-lead">
         <div class="vectora-page-kicker">How It Works</div>
-        <h2>Three simple moves.</h2>
-        <p>Most visitors should only need this path: paste the token, read the public signals, and save it only if it is worth a second look.</p>
+        <h2>What changed since your last check?</h2>
+        <p>Save a first report on this browser. When you come back, refresh it to compare the same token and see where the evidence is still incomplete.</p>
       </div>
       <div class="journey-grid">
         <a class="journey-card" href="#trust-check">
@@ -2113,8 +2135,8 @@
         <a class="journey-card gold" href="./watchlist.html">
           <span class="journey-index">02 Save</span>
           <div>
-            <strong>Save only serious candidates.</strong>
-            <p>Save tokens locally, refresh reports later, and compare what changed before acting from memory.</p>
+            <strong>Save the first report.</strong>
+            <p>Use “Save for change checks” in the result. Your watchlist stays in this browser.</p>
           </div>
           <span class="journey-action">Open watchlist</span>
         </a>
@@ -2122,38 +2144,11 @@
       </div>
     </section>
 
-    <details class="proof-os reveal" aria-label="Vectora proof operating loop">
-      <summary class="proof-os-summary">Why this matters</summary>
-      <div class="proof-os-copy">
-        <div class="vectora-page-kicker">Proof Loop</div>
-        <h2>Good token research should be repeatable.</h2>
-        <p>Vectora keeps the habit simple: check, save, prove, publish. Each step creates a reason to return without promising price movement.</p>
-        <div class="token-loop-note"><strong>$VTRAI context:</strong> the token should be framed around the public proof ecosystem and verification habit, not as a shortcut to gains.</div>
-        <div class="cta"><a class="btn" href="./token-role.html">Open $VTRAI role</a></div>
-      </div>
-      <div class="proof-loop" aria-label="Check Save Prove Publish loop">
-        <div class="proof-loop-step">
-          <span>01 Check</span>
-          <strong>Start with the exact token.</strong>
-          <p>Source, mint, route, authority, and liquidity context before the chart story.</p>
-        </div>
-        <div class="proof-loop-step">
-          <span>02 Save</span>
-          <strong>Build a return habit.</strong>
-          <p>Watchlist serious candidates so later decisions use refreshed evidence.</p>
-        </div>
-        <div class="proof-loop-step">
-          <span>03 Prove</span>
-          <strong>Find the missing receipt.</strong>
-          <p>Verifier Sprint turns free checks and proof gaps into a returnable habit.</p>
-        </div>
-        <div class="proof-loop-step">
-          <span>04 Publish</span>
-          <strong>Make clarity visible.</strong>
-          <p>Weekly examples create ongoing conversation without engagement farming.</p>
-        </div>
-      </div>
-    </details>
+    <section class="simple-panel" aria-labelledby="research-invite">
+      <h2 id="research-invite">What were you trying to verify?</h2>
+      <p>Bring one public token you already research. Tell us what the check answered or where it fell short. You can ask for a private explanation of the evidence.</p>
+      <a class="btn" data-feedback="home" href="./pilot.html?utm_source=site">Try the five-minute research task</a>
+    </section>
 
     <section class="coinzilla-path reveal" id="coinzillaPath" hidden aria-label="Campaign visitor verification path">
       <div>
@@ -2163,149 +2158,13 @@
       <a class="btn gold" href="./coinzilla.html?utm_source=coinzilla&utm_medium=display&utm_campaign=home_return_path&utm_content=home_banner">Open $VTRAI verification path</a>
     </section>
 
-    <div class="section-head" id="start-here">
-      <h2>Start from the thing you saw</h2>
-      <p>Most searches begin with a messy token page, a loud AI coin, or a contract someone dropped in chat. Pick the matching check and skip the interpretive dance.</p>
-    </div>
-
-    <section class="category-grid" aria-label="Search intent starting points">
-      <article class="card category-card reveal">
-        <div class="category-label">Solana Launchpads</div>
-        <h3>Fresh token, loud chart.</h3>
-        <p>Use the launchpad checker when discovery starts on Pump.fun, Bonk.fun, Raydium LaunchLab, DexScreener, or an X reply-chain CA.</p>
-        <div class="cta">
-          <a class="btn" href="./solana-launchpad-token-checker.html">Check launchpad token</a>
-          <a class="btn" href="./verifier-sprint.html">Start sprint</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">DexScreener Red Flags</div>
-        <h3>Chart looks real. Proof still needed.</h3>
-        <p>Use the red flag checklist when the pair, token address, liquidity, route, holders, or links do not line up cleanly, then turn it into a verifier sprint.</p>
-        <div class="cta">
-          <a class="btn" href="./dexscreener-red-flags.html">Check red flags</a>
-          <a class="btn" href="./verifier-sprint.html">Start sprint</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">DexScreener</div>
-        <h3>Is this token safe?</h3>
-        <p>Start with the DexScreener safety checklist: source, exact CA, route, liquidity, holders, and control signals.</p>
-        <div class="cta">
-          <a class="btn" href="./how-to-check-if-a-dexscreener-token-is-safe.html">Check DexScreener token</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">Fake Tokens</div>
-        <h3>Same ticker, wrong chart.</h3>
-        <p>Cloned tickers and unofficial pairs can look close enough when everyone is rushing. Exact source wins.</p>
-        <div class="cta">
-          <a class="btn" href="./fake-token-on-dexscreener.html">Spot fake token</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">Honeypots</div>
-        <h3>Can you actually exit?</h3>
-        <p>A buyable token is not automatically sellable. Check route, controls, taxes, and useful sell depth.</p>
-        <div class="cta">
-          <a class="btn" href="./dexscreener-honeypot-red-flags.html">Check honeypot flags</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">LP Lock</div>
-        <h3>Locked liquidity needs receipts.</h3>
-        <p>A lock claim only helps when it matches the exact pool people are trading, not just the marketing line.</p>
-        <div class="cta">
-          <a class="btn" href="./dexscreener-liquidity-lock-check.html">Check liquidity lock</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">Liquidity</div>
-        <h3>Thin pool, loud chart.</h3>
-        <p>Low liquidity can make a tiny buy look heroic and a tiny sell look fatal. Check depth before the timeline starts doing theatre.</p>
-        <div class="cta">
-          <a class="btn" href="./low-liquidity-dexscreener.html">Check low liquidity</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">DexScreener</div>
-        <h3>Pair address or token address?</h3>
-        <p>If DexScreener gives you a pair page, confirm you copied the actual token contract before checking anything else.</p>
-        <div class="cta">
-          <a class="btn" href="./dexscreener-pair-address-vs-token-address.html">Read pair vs token</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">AI Tokens</div>
-        <h3>Agent story, real contract.</h3>
-        <p>Before buying an AI token, match the source, contract, route, and links. The word agent is not an audit.</p>
-        <div class="cta">
-          <a class="btn" href="./ai-agent-token-checker.html">Check AI agent token</a>
-        </div>
-      </article>
-    </section>
-
-    <div class="section-head" id="learn">
-      <h2>Choose what you need</h2>
-      <p>Most visitors only need one path. The homepage now groups the useful pages by intent instead of asking people to decode every feature at once.</p>
-    </div>
-
-    <section class="category-grid">
-      <article class="card category-card reveal">
-        <div class="category-label">Check</div>
-        <h3>Run a first-pass token read.</h3>
-        <p>Use the live check when you already have a mint or contract and want the source, route, and visible risk signals in one place.</p>
-        <div class="cta">
-          <a class="btn" href="#trust-check">Check a token</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">Learn</div>
-        <h3>Understand the checks first.</h3>
-        <p>Start with plain-English safety basics, then use the guide hub for Solana, DexScreener, mint authority, and verification workflows.</p>
-        <div class="cta">
-          <a class="btn" href="./5-minute-token-verification-checklist.html">5-minute checklist</a>
-          <a class="btn" href="./education.html">Safety basics</a>
-          <a class="btn" href="./guides.html">Guide hub</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">Proof</div>
-        <h3>Verify Vectora itself.</h3>
-        <p>Use the proof pack and token info page for official references, public links, tracker pages, and the current project trail.</p>
-        <div class="cta">
-          <a class="btn" href="./proof.html">Proof pack</a>
-          <a class="btn" href="./vtrai.html">VTRAI official</a>
-          <a class="btn" href="./token-info.html">Token info</a>
-        </div>
-      </article>
-      <article class="card category-card reveal">
-        <div class="category-label">Watch</div>
-        <h3>Build a return habit without an account.</h3>
-        <p>Save tokens on this browser, refresh trust reports later, and treat changed signals as the reason to slow down before a trade.</p>
-        <div class="cta">
-          <a class="btn" href="./watchlist.html">Watchlist</a>
-          <a class="btn" href="./updates.html">Updates</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="simple-panel reveal">
-      <h2>How Vectora fits into the research flow</h2>
-      <ul class="simple-list">
-        <li><strong>Discovery stays elsewhere.</strong> X, DexScreener, and market screens are still where most people find tokens.</li>
-        <li><strong>Vectora is the pause step.</strong> It helps you check whether the source, route, and control signals are clear enough to keep researching.</li>
-        <li><strong>A report is not a verdict.</strong> It is a structured first pass, designed to make weak proof paths easier to notice.</li>
-      </ul>
-    </section>
-
-    <section class="gecko-badge" aria-label="Official pool status">
-      <div class="gecko-badge-left">
-        <strong>Verified pool route</strong>
-        <p>Raydium confirms the official VTRAI/USDC pool. DexScreener and GeckoTerminal indexing is still pending.</p>
-      </div>
-      <a class="gecko-badge-link" href="https://raydium.io/swap/?inputMint=sol&outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J" target="_blank" rel="noreferrer">Open Verified Raydium Route</a>
-    </section>
+    <div class="section-head" id="start-here"><h2>Questions to check next</h2></div>
+    <nav aria-label="Token research guides" class="research-paths">
+      <a href="./dexscreener-pair-address-vs-token-address.html">Is this the token or the pool address?</a>
+      <a href="./dexscreener-honeypot-red-flags.html">Why might a sell fail?</a>
+      <a href="./dexscreener-liquidity-lock-check.html">Is the liquidity locked?</a>
+      <a href="./guides.html">All research guides</a>
+    </nav>
 
     <p class="footer">Vectora publishes data, not guarantees. Always verify mint address before trading. For official project affiliation and public channels, see <a href="./about.html">About &amp; Affiliation</a>. <a href="./pilot.html?utm_source=site">Help test Vectora</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./contact.html">Contact</a>.</p>
   </main>
@@ -2880,6 +2739,7 @@
                 <p>${decision.text}</p>
               </div>
               ${watchHtml}
+              ${feedbackLink(false)}
               <p class="watch-status">Observed: ${window.VectoraJourney.html(watchToken?.report?.checked_at_utc || 'Timestamp unavailable')}. Missing evidence is not a clean result.</p>
               ${reasonsHtml}
               <details><summary>Evidence and sources</summary>${checksHtml}${linksSectionHtml}</details>
@@ -2909,7 +2769,6 @@
         currentWatchToken = null;
         const message = window.VectoraJourney.networkChoiceMessage(report);
         renderTrustResult(`<div class="trust-status-panel" role="status">${window.VectoraJourney.html(message)}</div>`);
-        networkSelect.focus();
         return;
       }
       const tokenMeta = (report.meta || []).find((item) => item.label === 'Token');
@@ -2938,13 +2797,19 @@
       });
     }
 
+    function feedbackLink(blocked) {
+      return `<p class="research-feedback">${blocked ? 'Couldn’t complete your check?' : 'Did this answer your question?'}
+        <a href="./pilot.html?utm_source=site#feedback-title" target="_blank" rel="noopener noreferrer" data-feedback="${blocked ? 'blocked' : 'report'}">${blocked ? 'Tell us where it failed' : 'Give private feedback or ask for help'}</a>
+        (optional, opens a new tab)</p>`;
+    }
     async function checkToken() {
       if (trustButton.disabled) return;
       const raw = normalizeInput(trustInput.value);
       const selectedNetwork = networkSelect.value;
 
       if (!raw) {
-        renderTrustResult('');
+        renderTrustResult('<p role="alert">Paste a public mint, contract address or DexScreener market URL to start.</p>');
+        trustInput.focus();
         return;
       }
 
@@ -2984,8 +2849,12 @@
       }
 
       trustButton.disabled = true;
+      trustInput.readOnly = true;
+      networkSelect.disabled = true;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
       try {
-        const response = await fetch(`${TRUST_API_BASE}/check?network=${encodeURIComponent(selectedNetwork)}&address=${encodeURIComponent(raw)}`);
+        const response = await fetch(`${TRUST_API_BASE}/check?network=${encodeURIComponent(selectedNetwork)}&address=${encodeURIComponent(raw)}`, {signal:controller.signal});
         const payload = await response.json();
         if (!response.ok || !payload.ok || !payload.report) throw new Error(payload.error || 'The check is unavailable. Please retry; no fallback assessment was substituted.');
         renderApiReport(payload.report);
@@ -2995,10 +2864,16 @@
           network: selectedNetwork,
           address_type: classifyAddressInput(raw),
         });
+        const explanation = error.name === 'AbortError'
+          ? 'The lookup timed out. Your input is still here. Retry the check or report where it stopped.'
+          : error instanceof SyntaxError || error instanceof TypeError
+            ? 'No readable report came back. Check your connection and retry.'
+            : error.message;
         renderTrustResult(`
           <div class="trust-status-panel">
             <strong style="color: var(--warn);">Check unavailable</strong>
-            <div class="v">${window.VectoraJourney.html(error.message)}</div>
+            <div class="v">${window.VectoraJourney.html(explanation)}</div>
+            ${feedbackLink(true)}
             <div class="trust-links">
               <a href="./updates.html" target="_blank" rel="noreferrer">Official updates</a>
               <a href="${DEX_SEARCH_BASE}${encodeURIComponent(raw)}" target="_blank" rel="noreferrer">Search on DexScreener</a>
@@ -3006,6 +2881,10 @@
           </div>
         `);
       } finally {
+        clearTimeout(timer);
+        trustInput.readOnly = false;
+        networkSelect.disabled = false;
+        if (trustResult.querySelector('[role="status"]')) networkSelect.focus();
         trustButton.disabled = false;
       }
     }
@@ -3032,7 +2911,10 @@
         source: params.get('utm_source') || params.get('source') || 'direct',
       });
       if (params.get('autocheck') === '1') {
-        window.setTimeout(checkToken, 180);
+        // Reloading or sharing the result page must not start another attempt.
+        params.delete('autocheck');
+        history.replaceState(history.state, '', location.pathname + '?' + params.toString() + location.hash);
+        checkToken();
       }
     }
 
@@ -3132,6 +3014,7 @@
           page: 'home',
           destination: link.getAttribute('href') || '',
         });
+        if (link.dataset.feedback) trackEvent('pilot_invite_opened', {page:'home', placement:link.dataset.feedback});
         const homeSaleCta = link.dataset.homeSaleCta;
         if (homeSaleCta) {
           trackEvent('home_sales_cta_click', {

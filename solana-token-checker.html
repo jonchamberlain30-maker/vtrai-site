@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Check Solana mint and freeze authority, understand missing evidence, and save a timestamped report to recheck later. Free, with no wallet connection." />
+  <meta name="description" content="Compare two Solana addresses character by character. Check a mint for mint and freeze authority, inspect missing data and save a dated report without a wallet." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#060b15" />
   <link rel="canonical" href="https://getvectora.ai/solana-token-checker.html" />
@@ -11,13 +11,13 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Vectora" />
   <meta property="og:title" content="Solana Token Checker: Mint &amp; Freeze Authority | Vectora" />
-  <meta property="og:description" content="A practical Solana token checker workflow: verify the token mint, compare DexScreener with Solscan, inspect control risk, and decide whether to ignore, watch, or investigate more." />
+  <meta property="og:description" content="Compare two Solana addresses, then check the mint and freeze authorities. Save the evidence for your next check. No wallet needed." />
   <meta property="og:url" content="https://getvectora.ai/solana-token-checker.html" />
   <meta property="og:image" content="https://getvectora.ai/assets/vtrai-x-header-2026-03-28-fast.jpg" />
   <meta property="og:image:alt" content="Solana token checker guide by Vectora" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Solana Token Checker: Mint &amp; Freeze Authority | Vectora" />
-  <meta name="twitter:description" content="A practical Solana token checker workflow: verify the token mint, compare DexScreener with Solscan, inspect control risk, and decide whether to ignore, watch, or investigate more." />
+  <meta name="twitter:description" content="Compare two Solana addresses, then check the mint and freeze authorities. Save the evidence for your next check. No wallet needed." />
   <meta name="twitter:image" content="https://getvectora.ai/assets/vtrai-x-header-2026-03-28-fast.jpg" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YFD45VCN8J"></script>
   <script>
@@ -41,7 +41,7 @@
         "name": "Vectora"
       },
       "datePublished": "2026-03-23",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-12",
       "mainEntityOfPage": "https://getvectora.ai/solana-token-checker.html"
     }
   </script>
@@ -259,6 +259,15 @@
       gap: 14px;
       margin-top: 12px;
     }
+    #compare-mints, #authority-evidence, #solana-mint { scroll-margin-top: 112px; }
+    #compare-mints[hidden], #use-matched-address[hidden] { display:none!important; }
+    #address-comparison { display:grid; gap:10px; }
+    #address-comparison label { font-weight:700; min-width:0; }
+    #address-comparison textarea { display:block; margin-top:6px; width:100%; padding:12px; background:var(--bg); border:1px solid #7085a0; border-radius:8px; color:var(--ink); font:16px/1.4 monospace; resize:vertical; overflow-wrap:anywhere; word-break:break-all; }
+    #address-comparison textarea[aria-invalid] { border-color:var(--warn); }
+    #address-comparison button { cursor:pointer; min-height:44px; font-family:inherit; border:0; justify-self:start; }
+    #address-comparison #comparison-answer { margin:0; color:var(--ink); font-size:1rem; }
+    #comparison-answer:not(:empty) { border-left:3px solid var(--cyan); padding-left:12px; }
     .mint-form label { display: block; font-weight: 700; margin-bottom: 6px; }
     .mint-fields {
       display: flex;
@@ -407,7 +416,7 @@
 
     <section class="hero">
       <h1>Solana Token Checker: Mint and Freeze Authority</h1>
-      <p>Paste a public mint address to see whether it still lists an authority to issue more tokens or freeze token accounts. The free report shows the available evidence and flags anything it couldn’t verify. No wallet connection required.</p>
+      <p>Who can issue more tokens or freeze accounts? Check the public mint for free. No wallet connection required.</p>
       <form class="mint-form" action="./#trust-check" method="get">
         <label for="solana-mint">Solana mint address</label>
         <div class="mint-fields">
@@ -418,9 +427,27 @@
         <input type="hidden" name="autocheck" value="1">
         <input type="hidden" name="discovery" value="search_discovery_001">
       </form>
-      <p><a class="example-link tracked-link" href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example" data-label="solana_checker_wrapped_sol_example">See a worked example using wrapped SOL</a></p>
+      <p><a class="example-link tracked-link" href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example" data-label="solana_checker_wrapped_sol_example">See a wrapped SOL example</a> · <a class="example-link" href="#compare-mints">Compare two addresses</a></p>
       <noscript><p>The live check needs JavaScript. The worked example is available without it.</p></noscript>
     </section>
+
+    <section class="card" id="compare-mints" aria-labelledby="compare-heading" hidden>
+      <h2 id="compare-heading">Do both sources show the same Solana address?</h2>
+      <p>Copy the full mint from the project and the token address from the market. A <a class="example-link" href="./dexscreener-pair-address-vs-token-address.html">pool has its own address</a>. Matching the first and last characters can miss a difference in the middle.</p>
+      <form id="address-comparison" autocomplete="off">
+        <label>Project or explorer address
+          <textarea id="project-address" rows="2" spellcheck="false" autocapitalize="none" placeholder="Paste the first public address"></textarea>
+        </label>
+        <label>Market or second source
+          <textarea id="market-address" rows="2" spellcheck="false" autocapitalize="none" placeholder="Paste the second public address"></textarea>
+        </label>
+        <button class="btn" type="submit">Compare addresses</button>
+        <p id="comparison-answer" role="status" aria-live="polite"></p>
+        <button class="btn secondary" id="use-matched-address" type="button" hidden>Fill the mint checker above</button>
+      </form>
+      <p>The comparison runs in this browser. It checks spelling and address format only. A match cannot establish the project’s identity or safety.</p>
+    </section>
+    <script src="./assets/compare-solana-addresses.js"></script>
 
     <section class="proof" aria-labelledby="authority-evidence">
       <h2 id="authority-evidence">How to read mint and freeze authority</h2>
@@ -431,65 +458,11 @@
       <p>Sources: <a href="https://solana.com/docs/tokens/basics/set-authority" target="_blank" rel="noreferrer">Solana authority documentation</a> and <a href="https://solana.com/docs/tokens/basics/freeze-account" target="_blank" rel="noreferrer">freezing token accounts</a>. See also the <a href="./solana-mint-authority.html">mint authority guide</a> and <a href="./mint-authority-freeze-authority.html">mint versus freeze authority guide</a>.</p>
     </section>
 
-    <section class="grid">
-      <article class="card">
-        <h2>The Five Checks That Matter</h2>
-        <ol>
-          <li>Start from the mint, not the ticker or logo.</li>
-          <li>Compare the same mint across the website, explorer, and market route.</li>
-          <li>Check whether mint authority or freeze authority is still active.</li>
-          <li>Look at liquidity context and whether the pair is actually established.</li>
-          <li>Decide whether to ignore, watch, or investigate more before any trade.</li>
-        </ol>
-      </article>
-      <article class="card">
-        <h2>What A Good Checker Should Show</h2>
-        <ul>
-          <li>The exact mint address in plain view.</li>
-          <li>Crawlable links to explorers and live market routes.</li>
-          <li>The observed mint and freeze authorities, the observation time, and any checks the source could not complete.</li>
-          <li>A summary that helps you decide whether the route is worth more time.</li>
-        </ul>
-        <div class="warn">If a page hides the mint or makes you trust branding before the address, it is not helping you verify anything.</div>
-      </article>
-    </section>
-
-    <section class="grid">
-      <article class="card">
-        <h2>What To Compare On Solana</h2>
-        <ul>
-          <li>Project website and official social links.</li>
-          <li>Solscan for the exact mint being shared.</li>
-          <li>DexScreener or DEX pair for the same output token.</li>
-          <li>Whether the same mint is repeated on the proof page and buy route.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h2>When To Walk Away</h2>
-        <ul>
-          <li>The website and pair link point to different mints.</li>
-          <li>The route is posted only in replies, DMs, or screenshots.</li>
-          <li>Control privileges remain active without a clear explanation.</li>
-          <li>The chart looks interesting but the route still feels ambiguous.</li>
-        </ul>
-      </article>
-    </section>
-
     <section class="card">
-      <h2>Where Vectora Fits</h2>
-      <p>Vectora is useful after discovery has already happened somewhere else. Paste the Solana mint into the trust check, read the route summary, then open the proof links only if the token still deserves more attention.</p>
-      <div class="proof">
-        <strong class="ok">Best use case:</strong>
-        <p>Find a token on X or DexScreener, verify it on Vectora, and save it to a watchlist if you want to revisit it later without relying on memory.</p>
-      </div>
-      <div class="cta">
-        <a class="btn tracked-link" href="./?discovery=search_discovery_001#trust-check" data-label="solana_checker_open_tool">Check A Solana Token</a>
-        <a class="btn secondary tracked-link" href="./solana-launchpad-token-checker.html" data-label="solana_checker_related_launchpad">Check Launchpad Token</a>
-        <a class="btn secondary tracked-link" href="./5-minute-token-verification-checklist.html" data-label="solana_checker_bottom_checklist">Use 5-Minute Checklist</a>
-        <a class="btn secondary tracked-link" href="./dexscreener-token-checker.html" data-label="solana_checker_related_dexscreener">Read DexScreener Guide</a>
-        <a class="btn secondary tracked-link" href="./solana-mint-authority.html" data-label="solana_checker_related_mint_authority">Read Mint Authority Guide</a>
-        <a class="btn secondary tracked-link" href="./mint-authority-freeze-authority.html" data-label="solana_checker_related_authority">Read Authority Guide</a>
-      </div>
+      <h2>What should I save for a recheck?</h2>
+      <p>Keep the same mint, the date and the authority values. If the first report said “unknown” and the next one says “none”, you have better evidence. You still need an earlier authority value or a transaction to show that someone revoked it.</p>
+      <p>Use <strong>Save for change checks</strong> in your report, then return to <a class="example-link" href="./watchlist.html">your watchlist</a> on this browser to refresh it.</p>
+      <p>Have a question about a real mint? <a class="example-link" href="./pilot.html?utm_source=site">Try a five-minute research task and ask for help</a>.</p>
     </section>
 
     <section class="card">
@@ -515,14 +488,6 @@
         <a class="btn secondary tracked-link" href="./solana-mint-authority.html" data-label="solana_checker_faq_mint_authority">See Mint Authority Guide</a>
         <a class="btn secondary tracked-link" href="./mint-authority-freeze-authority.html" data-label="solana_checker_faq_authority">See Authority Guide</a>
       </div>
-    </section>
-
-    <section class="gecko-strip" aria-label="Official pool status">
-      <div class="gecko-strip-brand">
-        <strong>Verified pool route</strong>
-        <p>Raydium confirms the official VTRAI/USDC pool. External tracker indexing is still pending.</p>
-      </div>
-      <a class="gecko-strip-link tracked-link" href="https://raydium.io/swap/?inputMint=sol&outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J" data-label="solana_checker_gecko_badge" target="_blank" rel="noreferrer">Open Verified Raydium Route</a>
     </section>
 
     <p class="footer">Vectora publishes route checks and verification context, not guarantees. Always confirm the exact mint before trading. <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./contact.html">Contact</a></p>

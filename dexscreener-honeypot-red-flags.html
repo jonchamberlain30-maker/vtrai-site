@@ -35,7 +35,7 @@
       "author": { "@type": "Organization", "name": "Vectora" },
       "publisher": { "@type": "Organization", "name": "Vectora" },
       "datePublished": "2026-06-16",
-      "dateModified": "2026-08-01",
+      "dateModified": "2026-12-12",
       "mainEntityOfPage": "https://getvectora.ai/dexscreener-honeypot-red-flags.html"
     }
   </script>
@@ -190,16 +190,14 @@
     </section>
 
     <section class="card" style="margin-top:14px">
-      <h2>What does honeypot mean on DexScreener?</h2>
-      <p>A honeypot is a token that appears buyable but blocks or heavily restricts a normal sell. DexScreener can expose warning signs in routes, liquidity, volume, and trades, but a chart alone cannot confirm that ordinary holders can exit.</p>
+      <h2>What did the failed sell actually show?</h2>
+      <ul>
+        <li><strong>Request timed out.</strong> You have no quote result. Record the error and time before trying again.</li>
+        <li><strong>No route found.</strong> Record the pair, amount and venue. This result applies to that request.</li>
+        <li><strong>Transaction failed.</strong> Inspect the failed instruction and program error. A slippage limit and an account restriction call for different checks.</li>
+      </ul>
+      <p>On Solana, <a href="./solana-token-checker.html#compare-mints">compare the mint from both sources</a> before investigating controls. A matching mint or a quote cannot guarantee that a sale will execute.</p>
     </section>
-
-    <section class="card" style="margin-top:14px">
-      <h2>The quick decision rule</h2>
-      <p class="good">The simple honeypot question is: can a normal buyer exit through a clean route, at a sane size, without hidden controls making the sell fail?</p>
-      <p class="warn">If the chart is loud but the proof path is quiet, slow down. Fast entries are not a personality trait.</p>
-    </section>
-
     <section class="card" style="margin-top:14px">
       <h2>Honeypot checks are exit checks</h2>
       <p>The common mistake is treating a successful buy as proof the token is usable. A better check starts with the sell path, expected output, transfer rules, and whether ordinary wallets can exit without privileged permissions getting in the way.</p>
