@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getvectora.ai/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/about.html</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.82</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/guides.html</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://getvectora.ai/ai-agent-token-checker.html</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
@@ -74,19 +74,19 @@
   </url>
   <url>
     <loc>https://getvectora.ai/base-memecoin-checker.html</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/token-contract-checker.html</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/solana-token-checker.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -128,31 +128,31 @@
   </url>
   <url>
     <loc>https://getvectora.ai/dexscreener-pair-address-vs-token-address.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.89</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/low-liquidity-dexscreener.html</loc>
-    <lastmod>2026-06-23</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/fake-token-on-dexscreener.html</loc>
-    <lastmod>2026-06-16</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/dexscreener-honeypot-red-flags.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/dexscreener-liquidity-lock-check.html</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://getvectora.ai/report.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
@@ -284,13 +284,13 @@
   </url>
   <url>
     <loc>https://getvectora.ai/solana-evidence-vs-interpretation-case-study.html</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://getvectora.ai/watchlist.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

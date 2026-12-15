@@ -15,8 +15,6 @@
   <style>
     :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111416;color:#f2f5f4;letter-spacing:0}
     *{box-sizing:border-box}body{margin:0}a{color:#79dfed;text-underline-offset:3px}a:hover{color:#c8f6fc}
-    header,main,footer{max-width:760px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3c4346;gap:16px}
-    .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700}.brand img{width:32px;height:32px}
     h1{font-size:32px;line-height:1.2;margin:16px 0}h2{font-size:21px;line-height:1.3;margin:0 0 12px}p,li{line-height:1.6;color:#c2cccf}p{margin:10px 0 16px}
     .eyebrow{font-size:13px;color:#c9e895;font-weight:650;margin-top:12px}section{border-bottom:1px solid #3c4346;padding:26px 0}ol{padding-left:24px}li{padding:4px 0}
     .command,button{display:inline-block;min-height:44px;padding:12px 16px;border:1px solid #79dfed;border-radius:6px;background:#79dfed;color:#10191c;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;text-align:center}
@@ -25,17 +23,31 @@
     fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}.choice{font-weight:400;display:flex;gap:10px;align-items:flex-start;padding:8px 0}.choice input{width:18px;height:18px;margin:3px 0 0;flex-shrink:0;accent-color:#79dfed}
     .muted{font-size:14px;color:#a4b1b6}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.message{white-space:pre-wrap;overflow-wrap:anywhere}.trap{display:none}footer{font-size:14px;color:#a4b1b6;padding-bottom:36px}
     :focus-visible{outline:3px solid #c9e895;outline-offset:3px}[hidden]{display:none!important}
-    @media(max-width:480px){h1{font-size:28px}header,main,footer{padding-left:18px;padding-right:18px}.actions>*{width:100%}}
+    @media(max-width:480px){h1{font-size:28px}.actions>*{width:100%}}
   </style>
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <header><a href="./" class="brand"><img src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a><a href="./">Token checker</a></header>
-  <main>
+<body class="vx pilot">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
+    </div>
+  </div></header>
+  <main id="content" class="wrap">
     <p class="eyebrow">VOLUNTARY RESEARCH PILOT</p>
     <h1>Bring a token question. Get a clearer next step.</h1>
     <p>Do you research tokens or moderate a crypto community? Try one real task in Vectora, then tell us how it went. Allow about five minutes. We are testing the product, not you.</p>
     <p class="muted">No wallet connection, purchase, reward or endorsement. Participation is optional; leave whenever you like. Use a public token you are comfortable discussing, not private holdings.</p>
     <p>In return for trying the task, you can ask for a free, personalised explanation of what your result establishes, what it leaves unknown and what evidence to look for next. You can also ask how your feedback was used. This is research help, not a safety verdict or investment advice.</p>
+    <a class="btn" href="#feedback-title">Already tried it? Give feedback ↓</a>
     <section aria-labelledby="task-title">
       <h2 id="task-title">Your task</h2>
       <ol>
@@ -84,8 +96,15 @@
       </div>
       <noscript><p>This form requires JavaScript. Feedback is also welcome through the <a href="./contact.html">official contact channels</a>.</p></noscript>
     </section>
+    <p><a href="./privacy.html#pilot">How pilot responses are handled</a> · <a href="./contact.html">Contact Vectora</a></p>
   </main>
-  <footer><a href="./privacy.html#pilot">Privacy</a> &middot; <a href="./contact.html">Contact Vectora</a></footer>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" >Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
+
   <script src="./assets/vectora-pilot.js" defer></script>
 </body>
 </html>

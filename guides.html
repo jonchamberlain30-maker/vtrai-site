@@ -56,9 +56,6 @@
     }
   </script>
   <title>Token Verification Guides | Launchpad, DexScreener, Base & Solana</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-1: #050912;
@@ -388,347 +385,199 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./assets/vectora-motion-20260519-radical.css" />
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <main class="wrap">
-    <div class="top">
-      <a class="brand-buy-link" href="./buy-and-verify.html" aria-label="Buy Vectora token through the verified path"><strong>Vectora Guides</strong></a>
-      <div class="top-actions">
-        <a href="./">Home</a>
-        <details class="site-menu">
-          <summary aria-label="Open site menu">☰</summary>
-          <div class="menu-panel">
-            <div class="menu-group">
-              <span class="menu-group-title">Check</span>
-              <a href="./#trust-check">Token Check</a>
-              <a href="./open-preview.html">Open Preview</a>
-              <a href="./watchlist.html">Watchlist</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Learn</span>
-              <a href="./5-minute-token-verification-checklist.html">5-Minute Checklist</a>
-              <a href="./education.html">Token Safety Basics</a>
-              <a href="./guides.html">Guides Hub</a>
-              <a href="./token-contract-checker.html">Token Contract Checker</a>
-              <a href="./ai-agent-token-checker.html">AI Agent Token Checker</a>
-              <a href="./ai-token-checker.html">AI Token Checker</a>
-              <a href="./base-memecoin-checker.html">Base Memecoin Checker</a>
-              <a href="./base-token-checker.html">Base Token Checker</a>
-              <a href="./solana-token-checker.html">Solana Token Checker</a>
-              <a href="./solana-launchpad-token-checker.html">Solana Launchpad Checker</a>
-              <a href="./dexscreener-token-checker.html">DexScreener Guide</a>
-              <a href="./dexscreener-red-flags.html">DexScreener Red Flags</a>
-              <a href="./dexscreener-pair-address-vs-token-address.html">Pair Vs Token Address</a>
-              <a href="./low-liquidity-dexscreener.html">Low Liquidity</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Proof</span>
-              <a href="./proof.html">Proof Pack</a>
-              <a href="./token-info.html">Token Info</a>
-              <a href="./updates.html">Updates</a>
-              <a href="./about.html">About</a>
-            </div>
-          </div>
-        </details>
-      </div>
+<body class="vx guides">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
     </div>
-
+  </div></header>
+  <main id="content" class="wrap">
     <section class="hero">
-      <div>
-        <div class="badge">Guides Hub</div>
-        <h1>Choose the right token verification guide.</h1>
-        <p class="sub">Start from what you have in front of you: a launchpad CA, DexScreener red flag, contract, AI agent token claim, Base memecoin, Solana mint, DEX pair, control-risk question, or need to confirm public proof. Each guide points back to the Vectora check and proof flow.</p>
-        <div class="cta">
-          <a class="btn tracked-link" href="./5-minute-token-verification-checklist.html" data-label="hub_five_minute_checklist">5-Minute Checklist</a>
-          <a class="btn tracked-link" href="./solana-launchpad-token-checker.html" data-label="hub_launchpad_checker">Launchpad Checker</a>
-          <a class="btn tracked-link" href="./#trust-check" data-label="hub_trust_check">Token Check</a>
-          <a class="btn secondary tracked-link" href="./proof.html" data-label="hub_proof_pack">Proof Pack</a>
-        </div>
-      </div>
-      <div class="guide-card">
-        <h2>Start Here</h2>
-        <ul>
-          <li>If you only have a contract or mint, use the token contract checker.</li>
-          <li>If the project is using an AI agent narrative, use the AI agent token checker.</li>
-          <li>If the project is using a broader AI narrative, use the AI token checker guide.</li>
-          <li>If you found a Base memecoin, use the Base memecoin checker.</li>
-          <li>If you have a Base contract, use the Base token checker guide.</li>
-          <li>If you have a Solana mint, use the Solana token checker guide.</li>
-          <li>If the token came from Pump.fun, Bonk.fun, Raydium LaunchLab, DexScreener, or an X reply, use the Solana launchpad checker.</li>
-          <li>If the pair looks wrong, thin, cloned, or suspicious, use the DexScreener red flag checklist.</li>
-          <li>If you found a pair and need the broader workflow, use the DexScreener guide.</li>
-          <li>If you are reading control flags, use the authority guides.</li>
-          <li>If you are checking Vectora itself, use the proof pack.</li>
-        </ul>
-      </div>
+      <h1>Research guides</h1><p class="sub">Find a walkthrough for the question you’re trying to answer.</p>
+      <input id="guide-search" type="search" placeholder="Search guides, e.g. liquidity" aria-label="Search guides">
+      <p id="guide-count" role="status"></p>
     </section>
-
     <section class="grid">
       <article class="guide-card">
-        <h3><a href="./token-contract-checker.html">I Have A Token Contract</a></h3>
-        <p>Use this when you need the broad workflow: official source, explorer, route, liquidity, holders, permissions, and control risk.</p>
+        <h3><a href="./token-contract-checker.html">Check a token contract</a></h3>
+        <p>Match the contract to the project, inspect permissions and find the market where it trades.</p>
         <div class="links">
           <a class="tracked-link" href="./token-contract-checker.html" data-label="hub_token_contract_checker">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./ai-agent-token-checker.html">I Found An AI Agent Token</a></h3>
-        <p>Use this when an agent, trading bot, autonomous app, or wallet-connected AI claim needs contract and permission checks.</p>
+        <h3><a href="./ai-agent-token-checker.html">Investigate an AI agent token</a></h3>
+        <p>Check what an agent or trading bot can do with a connected wallet.</p>
         <div class="links">
           <a class="tracked-link" href="./ai-agent-token-checker.html" data-label="hub_ai_agent_checker">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./base-memecoin-checker.html">I Found A Base Memecoin</a></h3>
-        <p>Use this when a Base coin is moving and you need to check contract, route, liquidity, holders, approvals, and source consistency.</p>
+        <h3><a href="./base-memecoin-checker.html">Research a Base memecoin</a></h3>
+        <p>Compare the Base contract, trading route and holder list against the project’s own links.</p>
         <div class="links">
           <a class="tracked-link" href="./base-memecoin-checker.html" data-label="hub_base_memecoin_checker">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./5-minute-token-verification-checklist.html">I Need A Fast Pre-Buy Checklist</a></h3>
-        <p>Use this when the chart is moving and you need the short version: source, mint, route, controls, liquidity, and public trail.</p>
+        <h3><a href="./5-minute-token-verification-checklist.html">Five-minute token checklist</a></h3>
+        <p>Start with the source and address. Then check the route, permissions and available liquidity.</p>
         <div class="links">
           <a class="tracked-link" href="./5-minute-token-verification-checklist.html" data-label="hub_five_minute_guide">Read checklist</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./solana-launchpad-token-checker.html">I Found A Fresh Solana Launchpad Token</a></h3>
-        <p>Use this when discovery starts on Pump.fun, Bonk.fun, Raydium LaunchLab, DexScreener, or an X reply-chain CA and you need a fast mint-first check.</p>
+        <h3><a href="./solana-launchpad-token-checker.html">Verify a Solana launch</a></h3>
+        <p>Trace a token from Pump.fun, Bonk.fun or Raydium LaunchLab to its Solana mint.</p>
         <div class="links">
           <a class="tracked-link" href="./solana-launchpad-token-checker.html" data-label="hub_solana_launchpad_checker">Check launchpad token</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./ponslaunchertoken-robinhood-chain.html">I Found PonsLauncherToken On Robinhood Chain</a></h3>
-        <p>Use this when an explorer shows the shared PonsLauncherToken contract label and you need to identify the actual token, factory, controls, and liquidity position.</p>
+        <h3><a href="./ponslaunchertoken-robinhood-chain.html">PonsLauncherToken on Robinhood Chain</a></h3>
+        <p>Identify the token and its factory when several contracts share the same explorer label.</p>
         <div class="links">
           <a class="tracked-link" href="./ponslaunchertoken-robinhood-chain.html" data-label="hub_robinhood_pons_checker">Check Robinhood launch</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./solana-token-checker.html">I Have A Mint Address</a></h3>
-        <p>Use this when you need to check route consistency, explorer links, control risk, and next steps from a Solana mint.</p>
+        <h3><a href="./solana-token-checker.html">Check a Solana mint</a></h3>
+        <p>Paste a mint address, compare it with another source and investigate who controls issuance.</p>
         <div class="links">
           <a class="tracked-link" href="./solana-token-checker.html" data-label="hub_solana_checker">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./solana-evidence-vs-interpretation-case-study.html">I Need To Separate Evidence From Interpretation</a></h3>
-        <p>Use this timestamped Solana case study to distinguish an official mint match, observed authority state, interpretation and evidence that remains unknown.</p>
+        <h3><a href="./solana-evidence-vs-interpretation-case-study.html">Read a real Solana report</a></h3>
+        <p>See what a wrapped SOL check established and why missing market data limited the result.</p>
         <div class="links">
           <a class="tracked-link" href="./solana-evidence-vs-interpretation-case-study.html" data-label="hub_solana_evidence_case_study">Read case study</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./base-token-checker.html">I Have A Base Contract</a></h3>
-        <p>Use this when a Base token, AI agent, or app route gives you a contract and you need to verify source, route, liquidity, permissions, and approvals.</p>
+        <h3><a href="./base-token-checker.html">Verify a Base contract</a></h3>
+        <p>Follow a Base app’s links to the contract and review permissions and approvals.</p>
         <div class="links">
           <a class="tracked-link" href="./base-token-checker.html" data-label="hub_base_checker">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./ai-token-checker.html">I Found An AI Token</a></h3>
-        <p>Use this when an agent, swarm, automation, or AI-token pitch needs proof: source, contract, route, liquidity, permissions, approvals, and product receipts.</p>
+        <h3><a href="./ai-token-checker.html">Test an AI token claim</a></h3>
+        <p>Look for a working product and compare its claims with the contract and trading route.</p>
         <div class="links">
           <a class="tracked-link" href="./ai-token-checker.html" data-label="hub_ai_checker">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./dexscreener-token-checker.html">I Found A DEX Pair</a></h3>
-        <p>Use this when discovery started on DexScreener and you need to avoid a clone, wrong pair, or route that never matched official proof.</p>
+        <h3><a href="./dexscreener-token-checker.html">Verify a DexScreener pair</a></h3>
+        <p>Trace a pair back to the project’s published contract and rule out lookalike markets.</p>
         <div class="links">
           <a class="tracked-link" href="./dexscreener-token-checker.html" data-label="hub_dexscreener_guide">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./dexscreener-red-flags.html">I See DexScreener Red Flags</a></h3>
-        <p>Use this first when the chart looks active but the contract, pair address, liquidity, route, holders, or links need a sharper pause before you buy.</p>
+        <h3><a href="./dexscreener-red-flags.html">Spot DexScreener red flags</a></h3>
+        <p>Find inconsistencies between a chart, pool, holder list and project links.</p>
         <div class="links">
           <a class="tracked-link" href="./dexscreener-red-flags.html" data-label="hub_dexscreener_red_flags">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./verifier-sprint.html">I Want A Free Verification Sprint</a></h3>
-        <p>Use this when you want the checklist habit: attach your X handle, run free checks, publish proof gaps, and build a badge trail tied to public actions.</p>
+        <h3><a href="./verifier-sprint.html">Practise verification</a></h3>
+        <p>Explore the free verification sprint and see what participating publicly involves.</p>
         <div class="links">
           <a class="tracked-link" href="./verifier-sprint.html" data-label="hub_verifier_sprint">Start sprint</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./how-to-check-if-a-dexscreener-token-is-safe.html">I Need To Check If A DexScreener Token Is Safe</a></h3>
-        <p>Use this when a DexScreener chart looks interesting and you need a practical source, CA, route, liquidity, holder, and control checklist.</p>
+        <h3><a href="./how-to-check-if-a-dexscreener-token-is-safe.html">Assess a DexScreener listing</a></h3>
+        <p>Work through a token’s address, liquidity and controls before relying on a chart.</p>
         <div class="links">
           <a class="tracked-link" href="./how-to-check-if-a-dexscreener-token-is-safe.html" data-label="hub_dexscreener_safe_check">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./fake-token-on-dexscreener.html">I Might Be Looking At A Fake Token</a></h3>
-        <p>Use this when the ticker, logo, or chart looks right, but the contract, source, or pair may be unofficial.</p>
+        <h3><a href="./fake-token-on-dexscreener.html">Recognise a fake token</a></h3>
+        <p>Check whether a familiar name and logo point to a different contract.</p>
         <div class="links">
           <a class="tracked-link" href="./fake-token-on-dexscreener.html" data-label="hub_fake_token_dexscreener">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./dexscreener-honeypot-red-flags.html">I Want Honeypot Red Flags</a></h3>
-        <p>Use this when buying looks possible, but you need to check whether selling, taxes, controls, or route behavior could be the trap.</p>
+        <h3><a href="./dexscreener-honeypot-red-flags.html">Why might a sell fail?</a></h3>
+        <p>Look for honeypot restrictions, transfer taxes and trading route problems.</p>
         <div class="links">
           <a class="tracked-link" href="./dexscreener-honeypot-red-flags.html" data-label="hub_honeypot_red_flags">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./dexscreener-liquidity-lock-check.html">I Need To Check A Liquidity Lock</a></h3>
-        <p>Use this when a project claims LP is locked and you need to match the receipt to the actual pool being promoted.</p>
+        <h3><a href="./dexscreener-liquidity-lock-check.html">Verify a liquidity lock</a></h3>
+        <p>Match a lock receipt to the exact pool the project describes.</p>
         <div class="links">
           <a class="tracked-link" href="./dexscreener-liquidity-lock-check.html" data-label="hub_liquidity_lock_check">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./how-to-find-token-address-on-dexscreener.html">I Need The Token Address From DexScreener</a></h3>
-        <p>Use this when you are looking at a pair page and need to avoid confusing the pair address with the token mint.</p>
+        <h3><a href="./how-to-find-token-address-on-dexscreener.html">Find the token address</a></h3>
+        <p>Locate the token mint or contract on a DexScreener pair page.</p>
         <div class="links">
           <a class="tracked-link" href="./how-to-find-token-address-on-dexscreener.html" data-label="hub_find_dex_address">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./dexscreener-pair-address-vs-token-address.html">I Am Confused By Pair Address Vs Token Address</a></h3>
-        <p>Use this when DexScreener shows a pair, base token, quote token, or mint and you need to copy the right thing before checking.</p>
+        <h3><a href="./dexscreener-pair-address-vs-token-address.html">Pool address or token address?</a></h3>
+        <p>Distinguish a pair from its base and quote tokens, then compare two addresses.</p>
         <div class="links">
           <a class="tracked-link" href="./dexscreener-pair-address-vs-token-address.html" data-label="hub_pair_vs_token_address">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./low-liquidity-dexscreener.html">I See Low Liquidity On DexScreener</a></h3>
-        <p>Use this when liquidity looks thin and you need to decide whether that is normal early-market risk or a sharper red flag.</p>
+        <h3><a href="./low-liquidity-dexscreener.html">Investigate low liquidity</a></h3>
+        <p>Check pool depth and the trading route when a market looks thin.</p>
         <div class="links">
           <a class="tracked-link" href="./low-liquidity-dexscreener.html" data-label="hub_low_liquidity_dexscreener">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./solana-mint-authority.html">I Need Mint Authority Explained</a></h3>
-        <p>Use this when the question is narrow: what mint authority means, what mint revoked means, and how to read the signal.</p>
+        <h3><a href="./solana-mint-authority.html">Understand mint authority</a></h3>
+        <p>Find out who can issue more tokens on Solana and what revoking that permission means.</p>
         <div class="links">
           <a class="tracked-link" href="./solana-mint-authority.html" data-label="hub_mint_authority_exact">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./mint-authority-freeze-authority.html">I Need Control Flags</a></h3>
-        <p>Use this when you need to interpret Solana control risk quickly instead of treating authority flags as vague red or green labels.</p>
+        <h3><a href="./mint-authority-freeze-authority.html">Mint and freeze authorities</a></h3>
+        <p>Read the two permissions separately and understand which accounts each can affect.</p>
         <div class="links">
           <a class="tracked-link" href="./mint-authority-freeze-authority.html" data-label="hub_authority_guide">Read guide</a>
         </div>
       </article>
       <article class="guide-card">
-        <h3><a href="./verify-token.html">I Want The Full Workflow</a></h3>
-        <p>Use this when you want the broad process first, then branch into the more specific Solana or DexScreener guides afterwards.</p>
+        <h3><a href="./verify-token.html">From discovery to verification</a></h3>
+        <p>Follow a complete token check, starting with a link and ending with the supporting evidence.</p>
         <div class="links">
           <a class="tracked-link" href="./verify-token.html" data-label="hub_core_verification">Read guide</a>
         </div>
       </article>
     </section>
 
-    <section class="card">
-      <div>
-        <h2>Pick A Path</h2>
-        <p class="sub">Use the shortest path for the question you actually have. You do not need to read every page in order.</p>
-      </div>
-      <div class="choose-grid">
-        <div class="choose-box">
-          <h3>I only have a contract</h3>
-          <p>Start with the contract checker, then branch into Base, Solana, AI, or DexScreener if the source becomes clearer.</p>
-          <a class="tracked-link" href="./token-contract-checker.html" data-label="hub_start_contract">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I found an AI agent token</h3>
-          <p>Start with the AI agent checker before connecting a wallet or trusting autonomous-action claims.</p>
-          <a class="tracked-link" href="./ai-agent-token-checker.html" data-label="hub_start_ai_agent">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I found a Base memecoin</h3>
-          <p>Start with the Base memecoin checker before the timeline convinces you a mystery contract is obvious.</p>
-          <a class="tracked-link" href="./base-memecoin-checker.html" data-label="hub_start_base_meme">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I found a pair first</h3>
-          <p>Start with the DexScreener guide, then compare the contract against the website and explorer.</p>
-          <a class="tracked-link" href="./dexscreener-token-checker.html" data-label="hub_start_pair">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>The chart looks wrong</h3>
-          <p>Start with the DexScreener red flag checklist, then use the verifier sprint if you want the checks turned into a returnable public habit.</p>
-          <a class="tracked-link" href="./dexscreener-red-flags.html" data-label="hub_start_dex_red_flags">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I want progress tracked</h3>
-          <p>Start the verifier sprint after your first check so the next visit can show progress, badge status, and completed public actions.</p>
-          <a class="tracked-link" href="./verifier-sprint.html" data-label="hub_start_verifier_sprint">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I need a safety checklist</h3>
-          <p>Start with the DexScreener safety checklist before treating the chart as enough evidence.</p>
-          <a class="tracked-link" href="./how-to-check-if-a-dexscreener-token-is-safe.html" data-label="hub_start_dex_safe">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>The ticker may be fake</h3>
-          <p>Start with the fake-token guide before trusting a cloned name, logo, chart, or reply-chain contract.</p>
-          <a class="tracked-link" href="./fake-token-on-dexscreener.html" data-label="hub_start_fake_token">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I am worried about a honeypot</h3>
-          <p>Start with the honeypot red-flags guide before assuming a buyable token is also sellable.</p>
-          <a class="tracked-link" href="./dexscreener-honeypot-red-flags.html" data-label="hub_start_honeypot">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>They claim liquidity is locked</h3>
-          <p>Start with the liquidity-lock guide and match the receipt to the actual pool being traded.</p>
-          <a class="tracked-link" href="./dexscreener-liquidity-lock-check.html" data-label="hub_start_liquidity_lock">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I need the address from DexScreener</h3>
-          <p>Start with the address guide so you copy the token mint instead of the pair address.</p>
-          <a class="tracked-link" href="./how-to-find-token-address-on-dexscreener.html" data-label="hub_start_dex_address">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I copied the wrong address</h3>
-          <p>Start with the pair-vs-token guide before pasting anything into a checker or route.</p>
-          <a class="tracked-link" href="./dexscreener-pair-address-vs-token-address.html" data-label="hub_start_pair_vs_token">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>The pool looks thin</h3>
-          <p>Start with the low-liquidity guide before treating volume or market cap as proof.</p>
-          <a class="tracked-link" href="./low-liquidity-dexscreener.html" data-label="hub_start_low_liquidity">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I found a launchpad token</h3>
-          <p>Start with the Solana launchpad checker when the token came from Pump.fun, Bonk.fun, Raydium LaunchLab, DexScreener, or an X reply.</p>
-          <a class="tracked-link" href="./solana-launchpad-token-checker.html" data-label="hub_start_launchpad">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I already have the mint</h3>
-          <p>Start with the Solana checker guide, then use the live trust check for a first-pass decision.</p>
-          <a class="tracked-link" href="./solana-token-checker.html" data-label="hub_start_mint">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I found a Base token</h3>
-          <p>Start with the Base checker guide, then compare the contract, route, liquidity, and approval path.</p>
-          <a class="tracked-link" href="./base-token-checker.html" data-label="hub_start_base">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I found an AI token</h3>
-          <p>Start with the AI checker guide, then decide whether the claim survives basic proof and permission checks.</p>
-          <a class="tracked-link" href="./ai-token-checker.html" data-label="hub_start_ai">Start here</a>
-        </div>
-        <div class="choose-box">
-          <h3>I need to decode mint control</h3>
-          <p>Start with the mint authority guide, then use the broader authority guide if you still need more context.</p>
-          <a class="tracked-link" href="./solana-mint-authority.html" data-label="hub_start_mint_authority">Start here</a>
-        </div>
-      </div>
-    </section>
-
-    <p class="footer">Vectora publishes verification and route context, not guarantees. Always confirm the exact mint before taking action.</p>
-  </main>
+    </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" data-feedback="home">Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
   <script>
     const PAGE_NAME = 'guides_hub';
     function trackEvent(name, params = {}) {
@@ -747,6 +596,6 @@
     });
   </script>
   <script src="./assets/brand-buy-tracking.js" defer></script>
-  <script src="./assets/vectora-motion-20260519-radical.js" defer></script>
+
 </body>
 </html>

@@ -40,10 +40,8 @@
     }
   </script>
   <title>Solana Evidence vs Interpretation | Vectora</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
-  <style>
+
+<style>
     :root { --bg:#07101d; --bg2:#0d1830; --ink:#eff8ff; --muted:#abc0d5; --line:#274062; --cyan:#5be9ff; --gold:#f7d46a; --card:rgba(9,18,36,.82); }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; font-family:"Space Grotesk",sans-serif; color:var(--ink); background:radial-gradient(900px 520px at 8% -8%,rgba(91,233,255,.16),transparent 55%),linear-gradient(140deg,var(--bg),var(--bg2)); }
@@ -74,14 +72,23 @@
     footer { margin-top:18px; color:var(--muted); text-align:center; font-size:.86rem; }
     @media (max-width:700px) { .top { align-items:flex-start; flex-direction:column; } .grid { grid-template-columns:1fr; } .btn { width:100%; text-align:center; } }
   </style>
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <main class="wrap">
-    <header class="top">
-      <a class="brand" href="./">Vectora</a>
-      <nav class="nav" aria-label="Primary"><a href="./#trust-check">Token check</a><a href="./guides.html">Guides</a><a href="./proof.html">Proof</a></nav>
-    </header>
-
+<body class="vx reading">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
+    </div>
+  </div></header>
+  <main id="content" class="wrap">
     <article>
       <section class="hero">
         <div class="eyebrow">Observed case study · Solana</div>
@@ -89,7 +96,7 @@
         <p class="lead">A recent Solana developer discussion asks what a landed transaction can prove without an external interpretation layer. The same discipline applies to token checks: keep identity, observed controls, market evidence and unknowns separate.</p>
         <span class="stamp">Vectora observation: 7 September 2026, 12:22:20 UTC · assessment version 2026-09-05.1</span>
         <div class="cta">
-          <a class="btn tracked" data-label="case_study_receipt" href="./report.html?receipt=63774ead55ec2e17adec4528156af9b66e2a48f82bfdd6f194f192c14f163394">Inspect the immutable receipt</a>
+          <a class="btn gold tracked" data-label="case_study_receipt" href="./report.html?receipt=63774ead55ec2e17adec4528156af9b66e2a48f82bfdd6f194f192c14f163394">Inspect the immutable receipt</a>
           <a class="btn secondary tracked" data-label="case_study_fresh_check" href="./report.html?network=solana&amp;address=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J">Run a fresh check</a>
         </div>
       </section>
@@ -115,7 +122,7 @@
         </ul>
         <p class="note">A missing result is different from a verified absence. Preserve both the observation time and the coverage gaps when comparing evidence later.</p>
         <div class="cta">
-          <a class="btn tracked" data-label="example_discovery_001_receipt" href="./report.html?receipt=daaf2196be5db2e0892ac0ef68c5fd3fbd6736da524244977b7d33182b01019f&amp;discovery=example_discovery_001">Inspect this saved observation</a>
+          <a class="btn gold tracked" data-label="example_discovery_001_receipt" href="./report.html?receipt=daaf2196be5db2e0892ac0ef68c5fd3fbd6736da524244977b7d33182b01019f&amp;discovery=example_discovery_001">Inspect this saved observation</a>
           <a class="btn secondary tracked" data-label="example_discovery_001_checker" href="./?discovery=example_discovery_001#trust-check">Check another Solana mint</a>
         </div>
       </section>
@@ -138,8 +145,15 @@
       </section>
     </article>
 
-    <footer>Free, read-only checks. No wallet connection or token purchase required.</footer>
+    <p class="footer">Free, read-only checks. No wallet connection or token purchase required.</p>
+    <nav class="related" aria-label="Related reading"><a href="./proof.html">Proof</a></nav>
   </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" >Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
   <script>
     document.querySelectorAll('.tracked').forEach(function(link) {
       link.addEventListener('click', function() {

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="glass" x1=".15" y1="0" x2=".85" y2=".95">
+   <stop stop-color="#a4fff2"/><stop offset=".12" stop-color="#24d7c2" stop-opacity=".85"/><stop offset=".5" stop-color="#075d65" stop-opacity=".9"/><stop offset=".81" stop-color="#24d7c2" stop-opacity=".45"/><stop offset="1" stop-color="#24d7c2"/>
+  </linearGradient>
+  <linearGradient id="side"><stop stop-color="#24d7c2"/><stop offset=".05" stop-color="#075d65"/><stop offset=".46" stop-color="#24d7c2"/><stop offset=".5" stop-color="#a4fff2"/><stop offset=".59" stop-color="#075d65"/><stop offset=".93" stop-color="#24d7c2"/><stop offset="1" stop-color="#a4fff2"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#a4fff2"/><stop offset=".42" stop-color="#24d7c2"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#24d7c2"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#24d7c2" stop-opacity=".48"/><stop offset="1" stop-color="#24d7c2" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="90" cy="133" rx="90" ry="38" fill="url(#glow)"/>
+ <g fill="none" stroke="#24d7c2" stroke-opacity=".56"><path d="M10 118 90 73l80 45-80 45z" stroke-dasharray="3 4"/><path d="M28 119 90 84l62 35-62 35z" opacity=".48"/></g>
+ <g fill="#a4fff2"><circle cx="27" cy="60" r="1.4"/><circle cx="144" cy="46" r="1"/><circle cx="151" cy="126" r="1.4"/><circle cx="52" cy="137" r="1"/></g>
+ <g transform="matrix(.95 -.34 0 1 42 52)"><rect x="12" y="10.2" width="83" height="104" rx="9" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.6"/><rect x="6" y="5.1" width="83" height="104" rx="9" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.6"/><rect x="0" y="0.0" width="83" height="104" rx="9" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.6"/><path d="M15 21h24M15 30h49M15 82h52M15 90h33" stroke="#a4fff2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M15 70V57h8v13zm14 0V47h8v23zm14 0V53h8v17zm14 0V40h8v30z" fill="#a4fff2"/></g></svg>

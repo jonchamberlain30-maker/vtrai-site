@@ -840,61 +840,28 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./assets/vectora-motion-20260519-radical.css" />
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
   <script src="./assets/vectora-journey.js?v=20261130-1"></script>
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <main class="wrap">
-    <div class="nav">
-      <a class="brand brand-buy-link" href="./buy-and-verify.html" aria-label="Buy Vectora token through the verified path">
-        <img src="./assets/vtrai-token-mark-128.png" alt="VTRAI logo" />
-        <span>Vectora <span class="tag">$VTRAI</span></span>
-      </a>
-      <div class="nav-actions">
-        <div class="nav-links">
-          <a href="./">Home</a>
-        </div>
-        <details class="site-menu">
-          <summary aria-label="Open site menu">☰</summary>
-          <div class="menu-panel">
-            <div class="menu-group">
-              <span class="menu-group-title">Product</span>
-              <a href="./#trust-check">Open Trust Check</a>
-              <a href="./open-preview.html">Open Preview</a>
-              <a href="./buy-and-verify.html">Buy &amp; Verify</a>
-              <a href="./report.html">Shareable Report</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Guides</span>
-              <a href="./guides.html">Guides Hub</a>
-              <a href="./verify-token.html">Verification Guide</a>
-              <a href="./solana-token-checker.html">Solana Token Checker</a>
-              <a href="./solana-mint-authority.html">Mint Authority Guide</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Project</span>
-              <a href="./lab.html">Lab / Build Log</a>
-              <a href="./updates.html">Updates</a>
-              <a href="./proof.html">Proof Pack</a>
-              <a href="./token-info.html">Token Info</a>
-              <a href="./about.html">About &amp; Affiliation</a>
-              <a href="./whitepaper.html">Whitepaper</a>
-            </div>
-          </div>
-        </details>
-      </div>
+<body class="vx watchlist">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
     </div>
-
+  </div></header>
+  <main id="content" class="wrap">
     <section class="hero">
-      <h1>Your token re-check desk.</h1>
-      <p class="sub">Save tokens from the trust checker without creating an account. Come back before the next decision, refresh the report, and compare what changed instead of relying on memory, screenshots, or chat noise.</p>
-      <div class="badges">
-        <span class="badge">No login</span>
-        <span class="badge">This browser only</span>
-        <span class="badge">Re-check before action</span>
-        <span class="badge">Change history</span>
-      </div>
+      <h1>Your watchlist</h1>
+      <p class="sub">Saved in this browser. Refresh a token to compare it with your last check.</p>
       <div class="watch-command-deck" aria-label="Watchlist command summary">
         <div class="watch-metric">
           <span>Saved</span>
@@ -925,10 +892,7 @@
         <button id="importWatchlistButton" class="btn" type="button">Import Watchlist</button>
         <button id="clearWatchlistButton" class="btn destructive" type="button">Clear Watchlist</button>
       </div>
-      <div class="helper-note">
-        <strong>Use this when a token is still worth attention, but not worth trusting yet.</strong>
-        Add it once, return when the conversation heats up, and hit <b>Refresh All</b>. Changed source, route, control, or market context is the signal to slow down and verify again.
-      </div>
+
       <input id="importWatchlistInput" type="file" accept="application/json" style="display:none" />
       <div class="filters">
         <div class="filter-group" id="watchlistFilters">
@@ -949,14 +913,14 @@
 
     <section id="watchlistGrid" class="grid"></section>
 
-    <section class="gecko-strip" aria-label="Official pool status">
-      <div class="gecko-strip-brand">
-        <strong>Verified pool route</strong>
-        <p>Raydium confirms the official VTRAI/USDC pool. External tracker indexing is still pending.</p>
-      </div>
-      <a class="gecko-strip-link" href="https://raydium.io/swap/?inputMint=sol&outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J" target="_blank" rel="noreferrer">Open Verified Raydium Route</a>
-    </section>
+
   </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" data-feedback="home">Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
 
   <script>
     const TRUST_API_BASE = 'https://api.getvectora.ai';
@@ -1620,13 +1584,17 @@
           saved_token_count: items.length,
         });
       }
+      document.body.classList.toggle("no-saves", !items.length);
+      window.dispatchEvent(new Event("vectora:saved"));
       updateFilterCounts(items);
       if (!items.length) {
-        watchlistState.textContent = 'No tokens saved on this device yet.';
+        watchlistState.textContent = '';
         watchlistGrid.innerHTML = `
           <div class="empty-state">
-            <strong>No watched tokens yet.</strong>
-            Save a token from the trust checker first. This watchlist is private to this browser and can be refreshed on demand without email or a messaging app.
+            <img src="./assets/vx-star.svg" alt="" width="130" height="130">
+            <h2>Save your first token</h2>
+            <p>Run a check and choose “Save for change checks” to keep a dated report here.</p>
+            <a href="./#trust-check" class="btn gold">Check a token →</a>
           </div>
         `;
         return;
@@ -1673,7 +1641,7 @@
               <div class="token-head">
                 <div class="logo">${imageUrl ? `<img src="${imageUrl}" alt="${title} logo" loading="lazy" referrerpolicy="no-referrer" />` : `<div class="logo-fallback">${buildFallback(item.token_label || title)}</div>`}</div>
                 <div>
-                  <h2 class="token-title">${title}</h2>
+                  <strong class="vx-token-name">${window.VectoraJourney.html(item.token_label || item.network_label || "Token")}</strong><h2 class="token-title">${title}</h2>
                   <div class="meta-line">${item.network_label || report.network_label || 'Unknown network'} · saved ${formatDate(item.saved_at_utc)}</div>
                 </div>
               </div>
@@ -1697,9 +1665,11 @@
             </div>
             ${renderDiff(item)}
             ${renderHistory(item)}
+            <details class="vx-evidence"><summary>Details and sources</summary>
             ${renderMeta(item)}
             ${renderReasons(item)}
             ${renderLinks(item)}
+            </details>
             <div class="actions">
               <a class="btn" href="${reportUrl}">${report.receipt_id ? 'Open saved receipt' : 'Run a fresh check'}</a>
               <a class="btn" href="${buildUpdatesUrl(item)}">Open Updates Desk</a>
@@ -1927,6 +1897,6 @@
     });
   </script>
   <script src="./assets/brand-buy-tracking.js" defer></script>
-  <script src="./assets/vectora-motion-20260519-radical.js" defer></script>
+
 </body>
 </html>

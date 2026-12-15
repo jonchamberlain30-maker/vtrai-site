@@ -72,10 +72,8 @@
     }
   </script>
   <title>What Does Honeypot Mean on DexScreener? | Vectora</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
+
+<style>
     :root {
       --bg: #060b15;
       --ink: #e8f8ff;
@@ -147,25 +145,29 @@
     }
 
   </style>
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <main class="wrap">
-    <nav class="top">
-      <strong>Vectora Guides</strong>
-      <div class="nav">
-        <a href="./">Home</a>
-        <a href="./guides.html">Guides</a>
-        <a href="./dexscreener-red-flags.html">Red Flags</a>
-        <a href="./dexscreener-token-checker.html">DexScreener Guide</a>
-      </div>
-    </nav>
-
+<body class="vx reading">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
+    </div>
+  </div></header>
+  <main id="content" class="wrap">
     <section class="hero">
       <div class="eyebrow">DexScreener honeypot guide</div>
       <h1>What does honeypot mean on DexScreener?</h1>
       <p class="sub">A honeypot token allows buying but blocks or heavily restricts selling. A DexScreener chart cannot prove you can sell: check the exact token, trading route and transfer controls. A failed sell alone is not proof of a honeypot; low liquidity or a route error can also prevent a trade.</p>
       <div class="cta">
-        <a class="btn tracked-link" href="./?source=honeypot_guide#trust-check" data-label="dex_honeypot_trust_check">Check this token free</a>
+        <a class="btn gold tracked-link" href="./?source=honeypot_guide#trust-check" data-label="dex_honeypot_trust_check">Check this token free</a>
         <a class="btn secondary tracked-link" href="./dexscreener-red-flags.html" data-label="dex_honeypot_red_flags">Open red-flags guide</a>
       </div>
     </section>
@@ -245,7 +247,14 @@
     </section>
 
     <p class="footer">Vectora publishes verification context, not guarantees. Always confirm the exact token address before trading. <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./contact.html">Contact</a></p>
+    <nav class="related" aria-label="Related reading"><a href="./dexscreener-red-flags.html">Red Flags</a> <a href="./dexscreener-token-checker.html">DexScreener Guide</a></nav>
   </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" >Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
   <script>
     const PAGE_NAME = 'dexscreener_honeypot_red_flags';
     function trackEvent(name, params = {}) {

@@ -72,10 +72,8 @@
     }
   </script>
   <title>DexScreener Pair Address vs Token Address | Vectora</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
+
+<style>
     :root {
       --bg: #060b15;
       --ink: #e8f8ff;
@@ -159,25 +157,29 @@
       .btn { width: 100%; }
     }
   </style>
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <main class="wrap">
-    <nav class="top">
-      <strong>Vectora Guides</strong>
-      <div class="nav">
-        <a href="./">Home</a>
-        <a href="./guides.html">Guides</a>
-        <a href="./dexscreener-red-flags.html">Red Flags</a>
-        <a href="./how-to-find-token-address-on-dexscreener.html">Find Address</a>
-      </div>
-    </nav>
-
+<body class="vx reading">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
+    </div>
+  </div></header>
+  <main id="content" class="wrap">
     <section class="hero">
       <div class="eyebrow">DexScreener address guide</div>
       <h1>DexScreener pair address vs token address.</h1>
       <p class="sub">The pair address is the market. The token address is the asset. If you copy the wrong one, every later check can look very professional while being pointed at the wrong thing. Lovely little admin trap.</p>
       <div class="cta">
-        <a class="btn tracked-link" href="./how-to-find-token-address-on-dexscreener.html" data-label="pair_vs_token_find_address">Find the token address</a>
+        <a class="btn gold tracked-link" href="./how-to-find-token-address-on-dexscreener.html" data-label="pair_vs_token_find_address">Find the token address</a>
         <a class="btn secondary tracked-link" href="./#trust-check" data-label="pair_vs_token_trust_check">Check a token</a>
       </div>
     </section>
@@ -205,8 +207,8 @@
         <li>Only then inspect the route, liquidity, holders, and permissions.</li>
       </ol>
       <div class="cta">
-        <a class="btn tracked-link" href="./solana-token-checker.html#compare-mints" data-label="pair_compare_solana">Compare two Solana addresses</a>
-        <a class="btn tracked-link" href="./dexscreener-red-flags.html" data-label="pair_vs_token_red_flags_after_order">Check DexScreener red flags</a>
+        <a class="btn gold tracked-link" href="./solana-token-checker.html#compare-mints" data-label="pair_compare_solana">Compare two Solana addresses</a>
+        <a class="btn gold tracked-link" href="./dexscreener-red-flags.html" data-label="pair_vs_token_red_flags_after_order">Check DexScreener red flags</a>
       </div>
     </section>
 
@@ -227,7 +229,7 @@
       <p><code>Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J</code></p>
       <p>If the chart, explorer, route, or source trail points somewhere else, stop and inspect. The wallet can stay in its pocket for one more minute.</p>
       <div class="cta">
-        <a class="btn tracked-link" href="./vtrai.html" data-label="pair_vs_token_vtrai">Open VTRAI official page</a>
+        <a class="btn gold tracked-link" href="./vtrai.html" data-label="pair_vs_token_vtrai">Open VTRAI official page</a>
         <a class="btn secondary tracked-link" href="./proof.html" data-label="pair_vs_token_proof">Read proof pack</a>
       </div>
     </section>
@@ -241,7 +243,14 @@
     </section>
 
     <p class="footer">Vectora publishes verification context, not guarantees. Always confirm the exact token address before trading. <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./contact.html">Contact</a></p>
+    <nav class="related" aria-label="Related reading"><a href="./dexscreener-red-flags.html">Red Flags</a> <a href="./how-to-find-token-address-on-dexscreener.html">Find Address</a></nav>
   </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" >Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
   <script>
     const PAGE_NAME = 'dexscreener_pair_address_vs_token_address';
     function trackEvent(name, params = {}) {

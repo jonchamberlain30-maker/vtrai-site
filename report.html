@@ -42,9 +42,6 @@
     gtag('config', 'G-YFD45VCN8J');
   </script>
   <title>Vectora | Shareable Token Report</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-1: #050912;
@@ -581,7 +578,6 @@
       h1 { font-size: 1.78rem; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/vectora-motion-20260519-radical.css" />
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
   <script src="./assets/vectora-journey.js?v=20261212-1"></script>
   <style>
@@ -592,49 +588,23 @@
     .report-title { overflow-wrap: anywhere; }
     .report-shell.ready { opacity: 1; filter: none; }
   </style>
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <main class="wrap">
-    <div class="nav">
-      <a class="brand brand-buy-link" href="./buy-and-verify.html" aria-label="Buy Vectora token through the verified path">
-        <img src="./assets/vtrai-token-mark-128.png" alt="VTRAI logo" />
-        <span>Vectora <span class="tag">$VTRAI</span></span>
-      </a>
-      <div class="nav-actions">
-        <div class="nav-links">
-          <a href="./">Home</a>
-        </div>
-        <details class="site-menu">
-          <summary aria-label="Open site menu">☰</summary>
-          <div class="menu-panel">
-            <div class="menu-group">
-              <span class="menu-group-title">Product</span>
-              <a href="./#trust-check">Open Trust Check</a>
-              <a href="./open-preview.html">Open Preview</a>
-              <a href="./buy-and-verify.html">Buy &amp; Verify</a>
-              <a href="./watchlist.html">Watchlist</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Guides</span>
-              <a href="./guides.html">Guides Hub</a>
-              <a href="./verify-token.html">Verification Guide</a>
-              <a href="./solana-token-checker.html">Solana Token Checker</a>
-              <a href="./solana-mint-authority.html">Mint Authority Guide</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Project</span>
-              <a href="./lab.html">Lab / Build Log</a>
-              <a href="./updates.html">Updates</a>
-              <a href="./proof.html">Proof Pack</a>
-              <a href="./token-info.html">Token Info</a>
-              <a href="./about.html">About &amp; Affiliation</a>
-              <a href="./whitepaper.html">Whitepaper</a>
-            </div>
-          </div>
-        </details>
-      </div>
+<body class="vx report">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
     </div>
-
+  </div></header>
+  <main id="content" class="wrap">
     <section class="hero">
       <h1>Token evidence</h1>
       <p class="sub">Reported controls, market evidence and unanswered questions.</p>
@@ -665,14 +635,14 @@
     <section id="reportState" class="state" role="status">Paste a token address or a DexScreener URL, then select Check now.</section>
     <section id="reportShell" class="report-shell"></section>
 
-    <section class="gecko-strip" aria-label="Official pool status">
-      <div class="gecko-strip-brand">
-        <strong>Verified pool route</strong>
-        <p>Raydium confirms the official VTRAI/USDC pool. External tracker indexing is still pending.</p>
-      </div>
-      <a class="gecko-strip-link" href="https://raydium.io/swap/?inputMint=sol&outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J" target="_blank" rel="noreferrer">Open Verified Raydium Route</a>
-    </section>
+
   </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" data-feedback="home">Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
 
   <script>
     const TRUST_API_BASE = 'https://api.getvectora.ai';
@@ -1127,30 +1097,26 @@
       setReportHtml(`
         <div class="report-head">
           <div class="report-head-main">
-            <div class="report-logo">${imageUrl ? `<img src="${imageUrl}" alt="${report.title} token logo" loading="lazy" referrerpolicy="no-referrer" />` : `<div class="logo-fallback">${buildTokenFallback(report.title)}</div>`}</div>
+            <div class="report-logo">${imageUrl ? `<img src="${imageUrl}" alt="${report.title} token logo" loading="lazy" referrerpolicy="no-referrer" />` : `<div class="logo-fallback">${buildTokenFallback(currentWatchToken?.token_label || report.network_label)}</div>`}</div>
             <div>
-              <div class="report-title" style="color: ${tone};">${report.title}</div>
+              <div class="vx-token-name">${window.VectoraJourney.html(currentWatchToken?.token_label || report.network_label)}</div><div class="report-title" style="color: ${tone};">${report.title}</div>
               <div class="report-submeta">
                 <div class="chip">
                   <span class="chip-mark">${buildNetworkMark(report.network_label || 'Unknown')}</span>
                   <span>${report.network_label || 'Unknown'}</span>
-                </div>
-                <div class="chip" style="color: ${tone};">
-                  <span class="chip-mark status"></span>
-                  <span>${statusLabel}</span>
                 </div>
               </div>
             </div>
           </div>
           <div class="report-head-actions">
             <button class="share-btn" type="button" data-share-report="true">${shareIconHtml()}<span>Share</span></button>
-            <div class="saved-badge ${saved ? 'saved-on' : 'saved-off'}">${saved ? 'Saved on this device' : 'Not saved yet'}</div>
-            <div class="level-badge" style="color: ${tone};">${badgeLabel}</div>
+            <div class="saved-badge ${saved ? 'saved-on' : 'saved-off'}">${saved ? 'Saved here' : 'Not saved'}</div>
+            <div class="level-badge" ${String(report.title).toUpperCase() === badgeLabel ? 'hidden' : ''} style="color: ${tone};">${badgeLabel}</div>
           </div>
         </div>
         <div class="summary">${report.summary}</div>
         <div class="decision-banner" style="color: ${decision.tone};">
-          <strong>Decision: ${decision.label}</strong>
+          <strong>${decision.label}</strong>
           <p>${decision.text}</p>
         </div>
         <div class="quick-grid">
@@ -1294,7 +1260,7 @@
             : 'Save this report on this browser so you can refresh it later and compare what changed. No login required.';
         }
         if (savedBadge) {
-          savedBadge.textContent = watching ? 'Saved on this device' : 'Not saved yet';
+          savedBadge.textContent = watching ? 'Saved here' : 'Not saved';
           savedBadge.classList.toggle('saved-on', watching);
           savedBadge.classList.toggle('saved-off', !watching);
         }
@@ -1346,6 +1312,6 @@
     });
   </script>
   <script src="./assets/brand-buy-tracking.js" defer></script>
-  <script src="./assets/vectora-motion-20260519-radical.js" defer></script>
+
 </body>
 </html>

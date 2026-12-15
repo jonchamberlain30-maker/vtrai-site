@@ -61,18 +61,23 @@
     :root{--bg:#060b15;--panel:#0f1b2f;--panel2:#13223a;--line:rgba(149,199,255,.2);--ink:#eaf6ff;--muted:#a9bdd3;--cyan:#46d9ff;--gold:#ffd166}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,rgba(0,82,255,.22),transparent 34%),linear-gradient(145deg,#050912,#0a1425 58%,#101830);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.wrap{max-width:1120px;margin:0 auto;padding:24px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:42px}.top a{color:var(--ink);text-decoration:none}.nav{display:flex;gap:14px;flex-wrap:wrap}.nav a{color:var(--muted)}.hero{padding:44px 0 24px;max-width:850px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}h1{font-size:clamp(2rem,5vw,4.2rem);line-height:1.02;margin:12px 0 18px}h2{font-size:1.35rem;margin:0 0 12px}p{color:var(--muted)}.sub{font-size:1.16rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:8px;padding:20px}.wide{grid-column:1/-1}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:#cdefff;background:rgba(70,217,255,.08)}.btn{display:inline-block;border:0;border-radius:7px;padding:11px 14px;background:var(--cyan);color:#06111f!important;text-decoration:none;font-weight:800;margin:6px 8px 6px 0}.btn.secondary{background:#1a2b47;color:var(--ink)!important;border:1px solid var(--line)}li{margin:8px 0;color:#c9d9e8}.note{border-left:3px solid var(--gold);padding:10px 14px;background:rgba(255,209,102,.08);color:#f5dfad}.footer{font-size:.9rem;margin:30px 0;color:#7f95ad}@media(max-width:780px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.wrap{padding:18px}}
   </style>
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body>
-  <main class="wrap">
-    <div class="top">
-      <a href="./"><strong>Vectora</strong></a>
-      <div class="nav">
-        <a href="./guides.html">Guides</a>
-        <a href="./base-token-checker.html">Base Token Checker</a>
-        <a href="./token-contract-checker.html">Contract Checker</a>
-        <a href="./#trust-check">Token Check</a>
-      </div>
+<body class="vx reading">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
     </div>
+  </div></header>
+  <main id="content" class="wrap">
     <section class="hero">
       <span class="eyebrow">Base memecoin checker</span>
       <h1>Base memecoin moving? Check the contract before the timeline starts shouting.</h1>
@@ -83,7 +88,7 @@
         <span class="chip">Liquidity and holders</span>
         <span class="chip">Approval risk</span>
       </div>
-      <a class="btn tracked-link" href="./#trust-check" data-label="base_meme_open_tool">Open Token Check</a>
+      <a class="btn gold tracked-link" href="./#trust-check" data-label="base_meme_open_tool">Open Token Check</a>
       <a class="btn secondary tracked-link" href="./base-token-checker.html" data-label="base_meme_base_checker">Base Token Checker</a>
     </section>
     <section class="grid">
@@ -147,7 +152,14 @@
       </article>
     </section>
     <p class="footer">Vectora publishes verification context, not guarantees or financial advice. Always confirm the exact contract before buying or connecting a wallet.</p>
+    <nav class="related" aria-label="Related reading"><a href="./base-token-checker.html">Base Token Checker</a> <a href="./token-contract-checker.html">Contract Checker</a></nav>
   </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" >Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
   <script>
     const PAGE_NAME = 'base_memecoin_checker';
     function trackEvent(name, params = {}) { if (typeof window.gtag === 'function') window.gtag('event', name, params); }
