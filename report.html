@@ -589,7 +589,7 @@
     .report-shell.ready { opacity: 1; filter: none; }
   </style>
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215b">
   <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
 <body class="vx report">
@@ -782,7 +782,7 @@
       return {
         label: 'Ignore for now',
         tone: 'var(--warn)',
-        text: 'Current checks show enough risk that this token should be avoided unless later evidence materially improves the trust profile.',
+        text: 'This report flagged significant risks. Review the reasons and sources below to see what triggered the warning.',
       };
     }
 
@@ -1100,7 +1100,7 @@
             <div class="report-logo">${imageUrl ? `<img src="${imageUrl}" alt="${report.title} token logo" loading="lazy" referrerpolicy="no-referrer" />` : `<div class="logo-fallback">${buildTokenFallback(currentWatchToken?.token_label || report.network_label)}</div>`}</div>
             <div>
               <div class="vx-token-name">${window.VectoraJourney.html(currentWatchToken?.token_label || report.network_label)}</div><div class="report-title" style="color: ${tone};">${report.title}</div>
-              <div class="report-submeta">
+              <div class="report-submeta" ${String(report.title).endsWith(" on "+report.network_label) ? "hidden" : ""}>
                 <div class="chip">
                   <span class="chip-mark">${buildNetworkMark(report.network_label || 'Unknown')}</span>
                   <span>${report.network_label || 'Unknown'}</span>
@@ -1111,12 +1111,12 @@
           <div class="report-head-actions">
             <button class="share-btn" type="button" data-share-report="true">${shareIconHtml()}<span>Share</span></button>
             <div class="saved-badge ${saved ? 'saved-on' : 'saved-off'}">${saved ? 'Saved here' : 'Not saved'}</div>
-            <div class="level-badge" ${String(report.title).toUpperCase() === badgeLabel ? 'hidden' : ''} style="color: ${tone};">${badgeLabel}</div>
+            <div class="level-badge" ${String(report.title).toUpperCase().split(" ON ")[0] === badgeLabel ? 'hidden' : ''} style="color: ${tone};">${badgeLabel}</div>
           </div>
         </div>
         <div class="summary">${report.summary}</div>
         <div class="decision-banner" style="color: ${decision.tone};">
-          <strong>${decision.label}</strong>
+          <strong>${({'Continue':'What to verify next','Ignore for now':'Review the risk flags','Watch':'What to monitor'})[decision.label] || decision.label}</strong>
           <p>${decision.text}</p>
         </div>
         <div class="quick-grid">

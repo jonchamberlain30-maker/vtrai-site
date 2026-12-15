@@ -356,3 +356,20 @@ body.vx{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 "Space Grotesk
 .vx.pilot .wrap .choice input{padding:0;accent-color:var(--cyan)}
 .vx.pilot #feedback-title{scroll-margin-top:24px}
 @media(max-width:760px){.vx.reading .grid{grid-template-columns:1fr}.vx.reading .wrap h2{font-size:22px}}
+.vx .share-btn-mark svg{fill:currentColor}
+#manage-watchlist{margin-top:18px}
+#manage-watchlist summary{color:var(--cyan);font-size:15px;font-weight:550;width:fit-content}
+#manage-watchlist .filters{margin:18px 0}
+.no-saves #manage-watchlist{display:none}
+.vx.watchlist .status-stack{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;max-width:100%;flex-shrink:1}
+.vx.watchlist .card-head{align-items:center}
+.vx.watchlist .token-head{min-width:0}
+.vx.watchlist .token-title{margin:2px 0}
+.vx.watchlist .address{overflow-wrap:anywhere}
+.vx.watchlist .status-stack .change-badge{font-size:12px;text-transform:none;letter-spacing:0}
+.vx.watchlist .wrap .decision-note{box-shadow:none;line-height:1.5;padding:14px;border-radius:12px}
+@media(max-width:600px){
+ .vx.watchlist:not(.no-saves) #importWatchlistButton{padding:6px 0;background:none;border:none;color:var(--cyan)}
+ .vx.watchlist .wrap .controls{gap:6px 10px}
+ .vx.watchlist .wrap .controls .btn{font-size:13px}
+}

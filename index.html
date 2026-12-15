@@ -61,7 +61,7 @@
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
   <script src="./assets/vectora-journey.js?v=20261130-1"></script>
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215b">
   <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
 <body class="vx index">
@@ -539,7 +539,7 @@
       return {
         label: 'Ignore for now',
         tone: 'var(--warn)',
-        text: 'Current checks show enough risk that this token should be avoided unless later evidence materially improves.',
+        text: 'This report flagged significant risks. Review the reasons and sources below to see what triggered the warning.',
       };
     }
 
@@ -663,7 +663,7 @@
               <div>
                 <div class="vx-token-name">${window.VectoraJourney.html(watchToken?.token_label || networkLabel)}</div>
                 <div class="trust-title" style="color: ${tone};">${title}</div>
-                <div class="trust-submeta">
+                <div class="trust-submeta" ${String(title).endsWith(" on "+derivedNetworkLabel) ? "hidden" : ""}>
                   <div class="trust-chip">
                     <span class="trust-chip-mark">${buildNetworkMark(derivedNetworkLabel)}</span>
                     <span>${derivedNetworkLabel}</span>
@@ -673,14 +673,14 @@
             </div>
             <div class="trust-head-actions">
               ${watchToken ? `<button class="share-btn" type="button" data-share-report="true">${shareIconHtml()}<span>Share</span></button>` : ''}
-              <div class="trust-badge" ${String(title).toUpperCase() === badgeLabel ? 'hidden' : ''} style="color: ${tone};">${badgeLabel}</div>
+              <div class="trust-badge" ${String(title).toUpperCase().split(" ON ")[0] === badgeLabel ? 'hidden' : ''} style="color: ${tone};">${badgeLabel}</div>
             </div>
           </div>
           <div class="trust-result-body">
             <div class="trust-result-main">
               <div class="trust-summary">${summary}</div>
               <div class="decision-banner" style="color: ${decision.tone};">
-                <strong>${decision.label}</strong>
+                <strong>${({'Continue':'What to verify next','Ignore for now':'Review the risk flags','Watch':'What to monitor'})[decision.label] || decision.label}</strong>
                 <p>${decision.text}</p>
               </div>
               ${watchHtml}

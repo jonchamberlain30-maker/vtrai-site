@@ -843,7 +843,7 @@
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
   <script src="./assets/vectora-journey.js?v=20261130-1"></script>
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215">
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215b">
   <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
 <body class="vx watchlist">
@@ -862,38 +862,14 @@
     <section class="hero">
       <h1>Your watchlist</h1>
       <p class="sub">Saved in this browser. Refresh a token to compare it with your last check.</p>
-      <div class="watch-command-deck" aria-label="Watchlist command summary">
-        <div class="watch-metric">
-          <span>Saved</span>
-          <strong id="watchMetricTotal">0</strong>
-          <small>Private to this browser.</small>
-        </div>
-        <div class="watch-metric">
-          <span>Changed</span>
-          <strong id="watchMetricChanged">0</strong>
-          <small>Review before acting.</small>
-        </div>
-        <div class="watch-metric">
-          <span>Stable</span>
-          <strong id="watchMetricStable">0</strong>
-          <small>No new difference found.</small>
-        </div>
-        <div class="watch-metric">
-          <span>Baseline</span>
-          <strong id="watchMetricBaseline">0</strong>
-          <small>Needs another snapshot.</small>
-        </div>
-      </div>
       <div class="controls">
-        <button id="refreshAllButton" class="btn" type="button">Refresh All</button>
-        <a class="btn" href="./#trust-check">Check Another Token</a>
-        <button id="exportWatchlistButton" class="btn" type="button">Export Watchlist</button>
-        <button id="exportScheduledButton" class="btn" type="button">Export Scheduled Manifest</button>
-        <button id="importWatchlistButton" class="btn" type="button">Import Watchlist</button>
-        <button id="clearWatchlistButton" class="btn destructive" type="button">Clear Watchlist</button>
+        <button id="refreshAllButton" class="btn" type="button">Refresh all</button>
+        <a class="btn" href="./#trust-check">Check another token</a>
+        <button id="importWatchlistButton" class="btn" type="button">Import watchlist</button>
       </div>
-
       <input id="importWatchlistInput" type="file" accept="application/json" style="display:none" />
+      <details id="manage-watchlist">
+        <summary>Filters, sorting and more</summary>
       <div class="filters">
         <div class="filter-group" id="watchlistFilters">
           <span class="filters-label">Show</span>
@@ -908,7 +884,13 @@
           <button class="filter-chip" type="button" data-sort="newest">Newest first</button>
         </div>
       </div>
-      <div id="watchlistState" class="state">Loading saved watchlist...</div>
+      <div class="controls">
+        <button id="exportWatchlistButton" class="btn" type="button">Export watchlist</button>
+        <button id="exportScheduledButton" class="btn" type="button">Export monitoring file</button>
+        <button id="clearWatchlistButton" class="btn destructive" type="button">Clear watchlist</button>
+      </div>
+      </details>
+      <div id="watchlistState" role="status" class="state">Loading saved watchlist...</div>
     </section>
 
     <section id="watchlistGrid" class="grid"></section>
@@ -937,10 +919,6 @@
     const clearWatchlistButton = document.getElementById('clearWatchlistButton');
     const watchlistFilters = document.getElementById('watchlistFilters');
     const watchlistSort = document.getElementById('watchlistSort');
-    const watchMetricTotal = document.getElementById('watchMetricTotal');
-    const watchMetricChanged = document.getElementById('watchMetricChanged');
-    const watchMetricStable = document.getElementById('watchMetricStable');
-    const watchMetricBaseline = document.getElementById('watchMetricBaseline');
     let currentFilter = 'all';
     let currentSort = 'changed';
     let scheduledWatchKeys = new Set();
@@ -1514,7 +1492,7 @@
       if (level === 'unknown') return {label: 'Evidence incomplete', className: 'decision-watch', text: 'A current assessment could not establish all required evidence.'};
       if (level === 'verified' || level === 'low') {
         return {
-          label: 'Continue',
+          label: 'What to verify next',
           className: 'decision-continue',
           text: level === 'verified'
             ? 'This currently matches the official route. Continue only through the proof links and official channels.'
@@ -1523,15 +1501,15 @@
       }
       if (level === 'medium') {
         return {
-          label: 'Watch',
+          label: 'What to monitor',
           className: 'decision-watch',
           text: 'This needs more caution. Keep it on your watchlist and verify the proof links before considering a trade.',
         };
       }
       return {
-        label: 'Ignore for now',
+        label: 'Review the risk flags',
         className: 'decision-ignore',
-        text: 'Current checks show enough risk that this token should be avoided unless later evidence materially improves.',
+        text: 'This report flagged significant risks. Open the saved evidence to see which controls or market conditions triggered the warning.',
       };
     }
 
@@ -1569,10 +1547,6 @@
         const target = watchlistFilters.querySelector(`[data-filter-count="${key}"]`);
         if (target) target.textContent = String(value);
       });
-      if (watchMetricTotal) watchMetricTotal.textContent = String(counts.all);
-      if (watchMetricChanged) watchMetricChanged.textContent = String(counts.changed);
-      if (watchMetricStable) watchMetricStable.textContent = String(counts.stable);
-      if (watchMetricBaseline) watchMetricBaseline.textContent = String(counts.baseline);
     }
 
     function renderWatchlist() {
@@ -1621,7 +1595,7 @@
         watchlistState.textContent = `${items.length} token${items.length === 1 ? '' : 's'} saved on this device. Filter: ${currentFilter === 'all' ? 'All' : currentFilter}.`;
         return;
       }
-      watchlistState.textContent = `${items.length} token${items.length === 1 ? '' : 's'} saved on this device. Showing ${filteredItems.length}.`;
+      watchlistState.textContent = currentFilter === 'all' ? '' : `Showing ${filteredItems.length} of ${items.length} saved tokens.`;
       watchlistGrid.innerHTML = filteredItems.map(({ item, watchKey }) => {
         const report = item.last_report || {};
         const level = window.VectoraJourney.assessmentLevel(report.level);
@@ -1650,22 +1624,23 @@
                   <button class="icon-btn" type="button" data-refresh-key="${watchKey}" aria-label="Refresh token report" title="Refresh token report">${refreshIconHtml()}</button>
                   <button class="share-btn" type="button" data-share-url="${reportUrl}" aria-label="${shareLabel}" title="${shareLabel}">${shareIconHtml()}</button>
                 </div>
-                <div class="status-badge ${badgeClass(level)}">${level}</div>
+                ${String(title).toLowerCase().includes(level+' caution') ? '' : `<div class="status-badge ${badgeClass(level)}">${level}</div>`}
                 ${scheduled ? '<div class="change-badge scheduled-badge">Scheduled</div>' : ''}
-                <div class="change-badge ${decision.className}">${decision.label}</div>
+
                 <div class="change-badge ${changeState.className}">${changeState.label}</div>
-                <div class="change-badge ${trend.className}">${trend.label}</div>
+                ${historyCount > 1 ? `<div class="change-badge ${trend.className}">${trend.label}</div>` : ''}
               </div>
             </div>
             <div class="address">${item.address}</div>
-            <div class="summary">${summary}</div>
+
             <div class="decision-note ${decision.className}">
-              <strong>Decision: ${decision.label}</strong>
+              <strong>${decision.label}</strong>
               ${decision.text}
             </div>
             ${renderDiff(item)}
             ${renderHistory(item)}
             <details class="vx-evidence"><summary>Details and sources</summary>
+            <div class="summary">${summary}</div>
             ${renderMeta(item)}
             ${renderReasons(item)}
             ${renderLinks(item)}
@@ -1850,6 +1825,7 @@
       }
     });
     clearWatchlistButton.addEventListener('click', () => {
+      if (!window.confirm('Remove every saved token and its local history from this browser?')) return;
       trackEvent('watchlist_cleared', { page: 'watchlist' });
       localStorage.removeItem(WATCHLIST_KEY);
       renderWatchlist();
