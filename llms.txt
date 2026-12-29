@@ -1,27 +1,23 @@
 # Vectora
 
-Vectora is a crypto trust-monitoring site focused on token checks, saved watchlists, shareable reports, and scheduled trust snapshots.
+> Vectora is a free token research tool. Check public token addresses without connecting a wallet and save dated reports in a browser to compare later.
 
-## Public pages
+## Research tools and examples
 
-- Home: https://getvectora.ai/
-- Solana launchpad token checker: https://getvectora.ai/solana-launchpad-token-checker.html
-- Verification guide: https://getvectora.ai/verify-token.html
-- Verifier Sprint: https://getvectora.ai/verifier-sprint.html
-- Proof pack: https://getvectora.ai/proof.html
-- Updates desk: https://getvectora.ai/updates.html
-- Whitepaper: https://getvectora.ai/whitepaper.html
-- Liquidity covenant: https://getvectora.ai/liquidity-covenant.html
+- [Token checker](https://getvectora.ai/): Check a public address on a supported network.
+- [Solana token checker](https://getvectora.ai/solana-token-checker.html): Compare mints and inspect mint and freeze authorities.
+- [Two checks of the same wrapped SOL mint](https://getvectora.ai/solana-evidence-vs-interpretation-case-study.html): Historical reports, finalized slots and evidence gaps from Vectora's own tests.
+- [Pair or token address](https://getvectora.ai/dexscreener-pair-address-vs-token-address.html): Identify the mint and the market separately.
+- [Research guides](https://getvectora.ai/guides.html): Sources, methods and limitations.
+- [About Vectora](https://getvectora.ai/about.html): Product and publisher.
 
-## Product scope
+## Scope
 
-- Multi-chain token trust checks across major retail chains
-- Shareable token report pages
-- Device watchlists with local history and diff views
-- Scheduled monitored-token snapshots published on the updates desk
+A missing result is unknown. A historical report cannot guarantee safety, liquidity or execution. A watchlist is local to the user's browser. VTRAI is the project's own token. No purchase is required.
 
-## Important constraints
+## Optional
 
-- Vectora publishes data, not guarantees
-- Watchlist pages are device-local and not intended as public landing pages
-- Scheduled monitoring is shared-site monitoring, not personal alerting yet
+- [VTRAI references](https://getvectora.ai/token-info.html)
+- [Project evidence](https://getvectora.ai/proof.html)
+- [Updates](https://getvectora.ai/updates.html)
+- [Whitepaper](https://getvectora.ai/whitepaper.html)

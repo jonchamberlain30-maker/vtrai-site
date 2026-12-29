@@ -31,17 +31,21 @@
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Solana Token Checker: Mint and Freeze Authority",
-      "description": "A practical workflow for checking a Solana token mint, DexScreener route, explorer links, and control risk before trading.",
+      "description": "Compare Solana mint addresses, inspect mint and freeze authorities and keep a dated report to check what changed. No wallet connection required.",
       "author": {
         "@type": "Organization",
-        "name": "Vectora"
+        "@id": "https://getvectora.ai/#organization",
+        "name": "Vectora",
+        "url": "https://getvectora.ai/"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Vectora"
+        "@id": "https://getvectora.ai/#organization",
+        "name": "Vectora",
+        "url": "https://getvectora.ai/"
       },
       "datePublished": "2026-03-23",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-29",
       "mainEntityOfPage": "https://getvectora.ai/solana-token-checker.html"
     }
   </script>
@@ -78,34 +82,58 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I check if a Solana token is legit?",
+          "name": "Can I save a Solana token check and compare it later?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start from the token mint, compare that same mint across the official website, Solscan, and any DexScreener pair you found, then review control-risk signals such as mint authority and freeze authority before trading."
+            "text": "Yes. Choose “Save for change checks” on your Vectora report. On the next visit, open Watchlist in the same browser and select “Refresh token report”. If only the mint and freeze authorities can be compared, Vectora labels that limit."
           }
         },
         {
           "@type": "Question",
-          "name": "Can DexScreener confirm a Solana token is safe?",
+          "name": "How do I check whether two Solana tokens with the same ticker are the same asset?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. DexScreener is useful for discovery and pair context, but it does not replace checking the exact token mint on the website and explorer."
+            "text": "Compare the full mint addresses on the same network. Different mints identify different tokens, even when the names, symbols and logos match. A pool address identifies a market, so use the token mint from the pair page."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does the token mint matter more than the ticker?",
+          "name": "How can I tell whether a Solana token is genuine?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tickers and logos can be copied. The token mint is the exact address that tells you whether the website, explorer, and route are all pointing to the same asset."
+            "text": "Start with the mint address the project publishes and match it against the explorer and the market you plan to use. An exact match identifies the mint. You still need to check who controls it and which evidence is missing."
           }
         },
         {
           "@type": "Question",
-          "name": "What if mint authority or freeze authority is still active?",
+          "name": "Why do two Solana token scanners show different liquidity?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Active authority does not automatically make a token bad, but it does mean important control levers still exist. That should push you toward more verification, not less."
+            "text": "One scanner may show a single pool while another adds several pools together. Match the mint, pool addresses, currency and observation time first. If a lookup failed, keep the value unknown. The failure tells you nothing about the size of the pool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can DexScreener tell me whether I can sell a specific amount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A pool chart shows past trades. To check a particular size, compare a fresh quote for that amount with the pools on its route. The price can still change before execution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do mint authority and freeze authority mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mint authority can issue more units. Freeze authority can freeze individual token accounts. A successful read showing no freeze authority answers a different question from whether a particular account is already frozen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a change from “unknown” to “none” mean an authority was revoked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. “Unknown” means the earlier check had no usable answer. “None” means the new read found no authority in that field. To show a change, find a successful earlier read with an authority or the transaction that removed it."
           }
         }
       ]
@@ -390,7 +418,7 @@
   <main id="content" class="wrap">
     <section class="hero">
       <h1>Solana token checker</h1>
-      <p>Who can issue more tokens or freeze accounts? Check the public mint for free. No wallet connection required.</p>
+      <p>Compare two Solana addresses or check who can issue more tokens and freeze accounts. Save a report to compare later. Free, with no wallet connection.</p>
       <form class="mint-form" action="./#trust-check" method="get">
         <label for="solana-mint">Solana mint address</label>
         <div class="mint-fields">
@@ -401,7 +429,7 @@
         <input type="hidden" name="autocheck" value="1">
         <input type="hidden" name="discovery" value="search_discovery_001">
       </form>
-      <p><a class="example-link tracked-link" href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example" data-label="solana_checker_wrapped_sol_example">See a wrapped SOL example</a> · <a class="example-link" href="#compare-mints">Compare two addresses</a></p>
+      <p><a class="example-link tracked-link" href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example" data-label="solana_checker_wrapped_sol_example">Compare two wrapped SOL checks</a> · <a class="example-link" href="#compare-mints">Compare two addresses</a></p>
       <noscript><p>The live check needs JavaScript. The worked example is available without it.</p></noscript>
     </section>
 
@@ -433,8 +461,9 @@
     </section>
 
     <section class="card">
-      <h2>What should I save for a recheck?</h2>
-      <p>Keep the same mint, the date and the authority values. If the first report said “unknown” and the next one says “none”, you have better evidence. You still need an earlier authority value or a transaction to show that someone revoked it.</p>
+      <h2>How do I track what changed between two Solana token checks?</h2>
+      <p>Match the full mint and network. Keep the source, observation time and slot alongside each value. If the pool or data source changed, check whether you’re still comparing the same thing.</p>
+      <p>In <a class="example-link" href="./solana-evidence-vs-interpretation-case-study.html#compare-checks">two wrapped SOL checks 79 days apart</a>, both authority readings matched, but both reports had the same gap in provider coverage.</p>
       <p>Use <strong>Save for change checks</strong> in your report, then return to <a class="example-link" href="./watchlist.html">your watchlist</a> on this browser to refresh it.</p>
       <p>Have a question about a real mint? <a class="example-link" href="./pilot.html?utm_source=site">Try a five-minute research task and ask for help</a>.</p>
     </section>
@@ -442,20 +471,32 @@
     <section class="card">
       <h2>Solana Token Checker FAQ</h2>
       <div class="proof">
-        <strong>How do I check if a Solana token is legit?</strong>
-        <p>Start from the token mint. Compare that exact address across the official website, Solscan, and any DexScreener pair page before you decide whether the route deserves more attention.</p>
+        <strong>Can I save a Solana token check and compare it later?</strong>
+        <p>Yes. Choose “Save for change checks” on your Vectora report. On the next visit, open Watchlist in the same browser and select “Refresh token report”. If only the mint and freeze authorities can be compared, Vectora labels that limit.</p>
       </div>
       <div class="proof">
-        <strong>Can DexScreener tell me if the token is safe?</strong>
-        <p>No. DexScreener is good for discovery and liquidity context, but you still need to verify the same mint on the explorer and official project surface.</p>
+        <strong>How do I check whether two Solana tokens with the same ticker are the same asset?</strong>
+        <p>Compare the full mint addresses on the same network. Different mints identify different tokens, even when the names, symbols and logos match. A pool address identifies a market, so use the token mint from the pair page.</p>
       </div>
       <div class="proof">
-        <strong>What matters more, the ticker or the mint?</strong>
-        <p>The mint. Tickers and logos can be copied. The mint is what tells you whether the website, explorer, and route all point to the same asset.</p>
+        <strong>How can I tell whether a Solana token is genuine?</strong>
+        <p>Start with the mint address the project publishes and match it against the explorer and the market you plan to use. An exact match identifies the mint. You still need to check who controls it and which evidence is missing.</p>
       </div>
       <div class="proof">
-        <strong>What if mint authority or freeze authority is active?</strong>
-        <p>That means important control levers still exist. It does not settle the whole question on its own, but it should push you toward more verification instead of a fast buy.</p>
+        <strong>Why do two Solana token scanners show different liquidity?</strong>
+        <p>One scanner may show a single pool while another adds several pools together. Match the mint, pool addresses, currency and observation time first. If a lookup failed, keep the value unknown. The failure tells you nothing about the size of the pool.</p>
+      </div>
+      <div class="proof">
+        <strong>Can DexScreener tell me whether I can sell a specific amount?</strong>
+        <p>A pool chart shows past trades. To check a particular size, compare a fresh quote for that amount with the pools on its route. The price can still change before execution.</p>
+      </div>
+      <div class="proof">
+        <strong>What do mint authority and freeze authority mean?</strong>
+        <p>Mint authority can issue more units. Freeze authority can freeze individual token accounts. A successful read showing no freeze authority answers a different question from whether a particular account is already frozen.</p>
+      </div>
+      <div class="proof">
+        <strong>Does a change from “unknown” to “none” mean an authority was revoked?</strong>
+        <p>No. “Unknown” means the earlier check had no usable answer. “None” means the new read found no authority in that field. To show a change, find a successful earlier read with an authority or the transaction that removed it.</p>
       </div>
       <div class="cta">
         <a class="btn secondary tracked-link" href="./dexscreener-token-checker.html" data-label="solana_checker_faq_dexscreener">See DexScreener Checks</a>
