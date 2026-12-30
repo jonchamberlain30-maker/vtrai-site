@@ -133,7 +133,7 @@
       </section>
       <section id="example" aria-label="Example report">
         <div class="vx-copy"><small>INSIDE A REPORT</small><h2>What does a check tell you?</h2><p>Open a finding to see what the evidence means. This wrapped SOL example is a snapshot from 12 September 2026.</p>
-          <p>Already have two receipts? <a href="./solana-token-snapshot.html">Compare saved reports and download the changes.</a></p>
+          <p>Already have two receipts? <a href="./solana-token-snapshot.html">Compare holder share, liquidity and permissions.</a></p>
           <a href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example">Compare two wrapped SOL checks <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
         <div class="vx-sample">
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sol2" x2=".4" y2="1"><stop stop-color="#28fcc3"/><stop offset="1" stop-color="#af54ff"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="#080912"/><path fill="url(#sol2)" d="M4 8l3-3h13l-3 3zm0 2.5h13l3 3H7zM4 19l3-3h13l-3 3z"/></svg><strong>Wrapped SOL</strong><span>Historical example</span></div>
@@ -433,6 +433,9 @@
         assessment_version: report.assessment_version || '',
         source_observed_at: report.source_observed_at || null,
         control_observation: report.control_observation || null,
+        token_history: report.token_history || null,
+        ...(report.pool_liquidity ? {pool_liquidity: report.pool_liquidity} : {}),
+        market_source: report.market_source || null,
         source_status: report.source_status || 'unknown',
         receipt_id: report.receipt_id || '',
         source_freshness: report.source_freshness || 'unknown',
@@ -691,6 +694,8 @@
                 <p>${decision.text}</p>
               </div>
               ${watchHtml}
+              ${watchToken?.network_id === 'solana' && /^[a-f0-9]{64}$/.test(watchToken.report?.receipt_id)
+                ? `<p class="watch-status"><a href="./solana-token-snapshot.html#a=${watchToken.report.receipt_id}">Compare holder share and liquidity with another receipt →</a></p>` : ''}
 
               <p class="watch-status">Observed: ${window.VectoraJourney.html(watchToken?.report?.checked_at_utc || 'Timestamp unavailable')}. Missing evidence is not a clean result.</p>
               ${reasonsHtml}

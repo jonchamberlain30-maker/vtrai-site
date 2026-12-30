@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solana Token Snapshot Comparison | Vectora</title>
-  <meta name="description" content="Compare two saved Solana token reports for the same mint. See whether mint or freeze authority changed, inspect both dates and export a CSV. Free, no wallet.">
+  <title>Solana Holder Concentration &amp; Liquidity History | Vectora</title>
+  <meta name="description" content="Compare Solana holder concentration, token liquidity and mint authorities across two saved reports. Chart up to 30 days of Raydium pool liquidity and export CSV.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://getvectora.ai/solana-token-snapshot.html">
   <meta name="theme-color" content="#060912">
   <link rel="icon" href="./assets/vtrai-token-mark-128.png" type="image/png">
-  <meta property="og:title" content="Solana Token Snapshot Comparison | Vectora">
+  <meta property="og:title" content="Solana Holder Concentration &amp; Liquidity History | Vectora">
   <meta property="og:site_name" content="Vectora">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getvectora.ai/solana-token-snapshot.html">
-  <meta property="og:description" content="Did the mint or freeze authority change? Compare two saved Vectora reports without running a new token check.">
+  <meta property="og:description" content="What changed for this Solana mint? Compare holder concentration, liquidity and authorities, or explore one pool’s history without a wallet.">
   <meta property="og:image" content="https://getvectora.ai/assets/vtrai-x-header-2026-03-28-fast.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -23,7 +23,7 @@
     "@id": "https://getvectora.ai/solana-token-snapshot.html#app",
     "name": "Vectora Solana Token Snapshot Comparison",
     "url": "https://getvectora.ai/solana-token-snapshot.html",
-    "description": "Compare two dated Vectora receipts for the same classic SPL mint on Solana mainnet. Check whether mint and freeze authority changed across two finalized observations and download the comparison as CSV.",
+    "description": "Compare Jupiter top-holder share and token liquidity, same-pool liquidity and finalized authorities using two dated Solana reports. Explore up to 30 days of daily Raydium pool TVL and export CSV.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript for interactive comparison",
@@ -109,8 +109,29 @@
       .vx.snap .wrap .intro {font-size:16px}
       .snap .observation {padding:14px}
     }
+    .snap .snapshot-metric {border-top:1px solid var(--line);padding:20px 0 14px;font-variant-numeric:tabular-nums}
+    .snap .snapshot-metric h3 {display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+    .snap .snapshot-metric .delta {font-weight:550;color:var(--cyan);font-size:16px;letter-spacing:normal}
+    .snap .snapshot-metric[data-state="unavailable"] .delta,.snap .snapshot-metric .limitation {color:#ffce87}
+    .snap .snapshot-metric strong {display:block;font-weight:500;letter-spacing:-.03em;font-size:clamp(17px,2vw,24px);margin:4px 0}
+    .snap .snapshot-metric .reading-grid {margin:12px 0 4px}
+    .snap .pool-address {font:13px/1.6 ui-monospace,monospace}
+    .snap .snapshot-metric button {padding:12px 0}
+    .snap .specimen .extra-demo {border-top:1px solid #31425a;margin:20px 0 0;padding-top:16px}
+    .snap .extra-demo .quiet-link {padding:8px 0;margin:0}
+    .snap .specimen .extra-demo .dates {margin:12px 0}
+    .snap .specimen .extra-demo .dates a {font-size:15px}
+    .snap .specimen .extra-demo .evidence {margin-top:4px}
+    .snap #authority-pair {margin:10px 0 18px}
+    .snap .extra-demo .fine {font-size:13px}
+    .snap .workbench .intro a {white-space:normal}
+    .snap #pool-history {scroll-margin-top:22px}
+    .snap .intro .direct {display:inline-block;font-size:15px;margin-top:9px;font-weight:550}
+    .snap .snapshot-metric small {line-height:1.55}
+    .snap .workbench select {text-overflow:ellipsis;max-width:100%}
+    .snap .workbench label,.snap .workbench input,.snap #pool-history-app input {max-width:100%}
   </style>
-  <noscript><style>#pair-form,#example-pair{display:none}</style></noscript>
+  <noscript><style>#pair-form,#example-pair,#usdc-pair{display:none}</style></noscript>
   <script>
     // Count public arrivals without including shared receipt IDs or form values.
     (() => {
@@ -133,7 +154,9 @@
   </script>
   <script defer src="./assets/vectora-ui.js?v=1215"></script>
   <script defer src="./assets/vectora-journey.js?v=1230"></script>
-  <script defer src="./assets/solana-token-snapshot.js"></script>
+  <script defer src="./assets/solana-market-history.js"></script>
+  <script defer src="./assets/solana-pool-history.js"></script>
+  <script defer src="./assets/solana-token-snapshot.js?v=history1"></script>
 </head>
 <body class="vx snap">
   <a href="#content" class="vx-skip">Skip to content</a>
@@ -152,7 +175,7 @@
       <div>
         <div class="tag">Solana · Snapshot comparison</div>
         <h1>What changed between two token checks?</h1>
-        <p class="intro">Compare two saved Vectora reports for the same Solana mint. See whether the authority to issue tokens or freeze accounts changed, then download the result as a CSV.</p>
+        <p class="intro">Compare holder concentration, liquidity and token permissions across two saved reports for the same Solana mint.<br><a class="direct" href="#pool-history">No reports yet? Explore daily pool history ↓</a></p>
         <form id="pair-form" autocomplete="off" novalidate>
           <div id="local-pair" hidden>
             <label for="saved-pair">Use reports from this browser</label>
@@ -174,20 +197,26 @@
         <noscript><p>Turn on JavaScript to compare receipts. You can still inspect both wrapped SOL reports and download their data below.</p></noscript>
       </div>
       <aside class="specimen" aria-labelledby="example-heading">
-        <div class="tag">Real example · Wrapped SOL</div>
-        <h2 id="example-heading">One mint, 79 days apart</h2>
+        <div class="tag">Real example · Solana USDC</div>
+        <h2 id="example-heading">Did the top holders’ share change?</h2>
+        <div class="dates">
+          <div><a id="usdc-a" href="./report.html?receipt=3452bf27cd046fd2bd041b2041b93545c2128de74010423a345902e1a09fce75">26.182270%</a><small>11:15 UTC</small></div>
+          <span aria-hidden="true" class="rail"></span>
+          <div><a id="usdc-b" href="./report.html?receipt=0e2b6ec877f16b9017f632979ec320ab4a8f0a5658fa9f684fd5e2e21a3aa5f1">26.182292%</a><small>11:19 UTC</small></div>
+        </div>
+        <p>30 Dec 2026 · Jupiter reported a small rise in top-holder share. Its token-wide liquidity estimate fell. How did one pool compare?</p>
+        <button class="btn" id="usdc-pair" type="button">Compare the USDC reports <span aria-hidden="true">→</span></button>
+        <div class="extra-demo">
+          <h3>Wrapped SOL · 79 days apart</h3>
         <div class="dates">
           <div><a id="early-example" href="./report.html?receipt=daaf2196be5db2e0892ac0ef68c5fd3fbd6736da524244977b7d33182b01019f">12 Sep 2026</a><small>Slot 446411181</small></div>
           <span aria-hidden="true" class="rail"></span>
           <div><a id="late-example" href="./report.html?receipt=d8841a6846e6e3fe3084e4446efe7661a2e4bb5da911cd50bfce26afc9ea2295">30 Nov 2026</a><small>Slot 475880940</small></div>
         </div>
-        <dl>
-          <div><dt>Mint authority</dt><dd>None both times</dd></div>
-          <div><dt>Freeze authority</dt><dd>None both times</dd></div>
-        </dl>
-        <p>Both reports returned the same authority values. Only the second showed pool liquidity, so we couldn’t tell whether liquidity rose or fell.</p>
-        <button class="btn" id="example-pair" type="button">Try these two reports <span aria-hidden="true">→</span></button>
-        <div class="evidence"><a href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example">Read the case study</a><a href="./wrapped-sol-checks.csv" download>Example CSV</a></div>
+          <p class="fine">Both authority readings matched. Only the second report had a pool figure, so the liquidity change is unknown.</p>
+          <button class="quiet-link" id="example-pair" type="button">Compare the wrapped SOL reports →</button>
+          <div class="evidence"><a href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example">Read the case study</a><a href="./wrapped-sol-checks.csv" download>Example CSV</a></div>
+        </div>
       </aside>
     </section>
     <section id="comparison" aria-labelledby="comparison-title" hidden>
@@ -195,23 +224,37 @@
       <h2 id="comparison-title" tabindex="-1"></h2>
       <div id="result-mint"></div>
       <div id="report-pair" class="observations"></div>
+      <div id="market-pair"></div>
       <div id="authority-pair"></div>
-      <p>These finalized readings cover two points in time. They can’t rule out changes in between or establish price, liquidity, sellability or overall safety.</p>
+      <p class="fine">Jupiter reports the share of supply held by its top holders. Group size and exclusions are unspecified. Its timestamp covers the token record. A pool figure is what the provider reported at retrieval. Price alone can change USD liquidity. <a href="#method">How to read the numbers</a></p>
       <div class="pair-actions">
         <button type="button" class="btn gold" id="export-csv">Download comparison CSV</button>
         <a href="./watchlist.html">Open Watchlist →</a>
       </div>
+    </section>
+    <section id="pool-history" class="learn" aria-labelledby="pool-history-title">
+      <div class="tag">Raydium · Daily pool history</div>
+      <h2 id="pool-history-title">How has liquidity changed in one pool?</h2>
+      <p>Look up a Solana mint or try the SOL / USDC pool. Compare two reported days from up to 30 days of history, even without saved reports. The lookup sends the public mint or pool address to Raydium.</p>
+      <div id="pool-history-app"></div>
+      <noscript><p>Turn on JavaScript to load the pool chart.</p></noscript>
     </section>
     <section class="learn" aria-labelledby="retain">
       <h2 id="retain">How to save your first Solana token snapshot and compare it later</h2>
       <ol class="steps" role="list">
         <li><h3><span>01</span>Check the mint</h3><p>Paste the full mint into the <a href="./solana-token-checker.html">Solana token checker</a>. Choose <b>Save for change checks</b> on your report. Use <b>Open report page</b> and <b>Copy receipt</b> to keep its link.</p></li>
         <li><h3><span>02</span>Capture a second reading</h3><p>Open <a href="./watchlist.html">Watchlist</a> in the same browser later and choose <b>Refresh token report</b>. Reopening the old link shows the original result.</p></li>
-        <li><h3><span>03</span>Compare and export</h3><p>Choose two dates from your saved checks here or paste two receipt links in either order. Vectora loads the archived reports, orders them by time and compares their authority addresses.</p></li>
+        <li><h3><span>03</span>Compare and export</h3><p>Choose two dates from your saved checks here or paste two receipt links in either order. Vectora orders the reports by time. Export the comparison as a CSV to keep both dates and the evidence behind them.</p></li>
       </ol>
+      <details id="method" open>
+        <summary>How do I track Solana holder concentration and liquidity over time?</summary>
+        <p>Save a first report and check again later. <a href="https://developers.jup.ag/docs/api-reference/tokens/search">Jupiter’s token data</a> provides top-holder share and token-wide USD liquidity. A move from 12% to 15% is a rise of 3 percentage points. A change in supply or in which accounts rank highest can move the share. It cannot tell you which people bought or sold.</p>
+        <p>Jupiter doesn’t specify the size of the top group, its exclusions or individual field times. Vectora compares only distinct, dated token updates, each at most 24 hours old when retrieved. An older report without a share stays unavailable. No previous ownership data is reconstructed.</p>
+        <p>The selected pool is only one market. We compare the same pool and venue from the same provider. Some older receipts record only rounded dollars. The separate <a href="https://docs.raydium.io/api-reference/api-v3-endpoints/pools/get-pool-liquidity-history">Raydium daily chart</a> uses historical total value locked (TVL). Neither value predicts the proceeds of a sale.</p>
+      </details>
       <details>
         <summary>Can I use a mint address or a transaction signature?</summary>
-        <p>Use two Vectora report links or their 64-character receipt IDs. A mint address identifies the token. It doesn’t tell us which two observations you want. To check whether two addresses match, use <a href="./solana-token-checker.html#compare-mints">Compare addresses</a>.</p>
+        <p>Use the mint directly for the daily pool chart. For a saved comparison use two Vectora report links or their 64-character receipt IDs. A mint address identifies the token. It doesn’t tell us which two observations you want. To check whether two addresses match, use <a href="./solana-token-checker.html#compare-mints">Compare addresses</a>.</p>
       </details>
       <details>
         <summary>What does a changed authority mean?</summary>
@@ -220,8 +263,8 @@
       </details>
       <details>
         <summary>Which reports work together?</summary>
-        <p>This free tool compares classic SPL mints on Solana mainnet. Both receipts need compatible finalized mint readings at different slots and times. Missing evidence, a repeated snapshot or a different mint stops the comparison. Token-2022 extensions, holders and trading history are outside its scope.</p>
-        <p>For holder changes, keep a wallet balance snapshot at each date. For a price chart, use the history for the same trading pair. For mint permissions, use the two dated receipts here.</p>
+        <p>Use two different receipts for the same Solana mainnet mint. Mint and freeze authority comparisons require compatible finalized readings for a classic SPL mint at different slots and times. A missing authority reading leaves that part unavailable. Holder and liquidity readings are evaluated separately. Token-2022 extensions are outside the authority check.</p>
+        <p>A recently refreshed report may still be cached. If the report ID or token update is the same, check again later. Matching values at two dates cannot rule out changes in between.</p>
       </details>
       <details>
         <summary>Where do my reports go?</summary>

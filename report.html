@@ -876,6 +876,9 @@
         assessment_version: report.assessment_version || '',
         source_observed_at: report.source_observed_at || null,
         control_observation: report.control_observation || null,
+        token_history: report.token_history || null,
+        ...(report.pool_liquidity ? {pool_liquidity: report.pool_liquidity} : {}),
+        market_source: report.market_source || null,
         source_status: report.source_status || 'unknown',
         identity: report.identity || {},
         meta: report.meta || [],
@@ -1135,6 +1138,7 @@
             </div>
           `).join('')}
         </div>
+        ${report.network_id === 'solana' ? '<p>Jupiter shows top-holder share and token-wide liquidity. Top liquidity covers just one selected pool. <a href="./solana-token-snapshot.html#pool-history">Explore daily Raydium pool history →</a></p>' : ''}
         <div class="meta-grid">
           ${(report.meta || []).map((item) => `
             <div>

@@ -854,6 +854,7 @@
     }
   </style>
   <script src="./assets/vectora-lifecycle.js?v=20260907-1"></script>
+  <script src="./assets/solana-market-history.js"></script>
   <script src="./assets/vectora-journey.js?v=20261130-1"></script>
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215b">
@@ -995,7 +996,7 @@
     <section id="watchlistGrid" class="grid"></section>
     <section class="watch-how" aria-labelledby="track-a-mint">
       <h2 id="track-a-mint">How to compare two checks of the same mint</h2>
-      <p>Have two saved reports? <a href="./solana-token-snapshot.html">Choose any two dates and export a comparison</a> without running a fresh check.</p>
+      <p>Have two saved reports? <a href="./solana-token-snapshot.html">Compare holder concentration, liquidity and permissions</a> using two saved dates. <a href="./solana-token-snapshot.html#pool-history">Explore Raydium pool history</a> even before you save a second report.</p>
       <ol role="list">
         <li><strong>Save the first report</strong><p>Enter the full mint address in the <a href="./solana-token-checker.html">Solana token checker</a>. Choose <b>Save for change checks</b> on the report to keep a dated copy in this browser.</p></li>
         <li><strong>Refresh on your next visit</strong><p>Open Watchlist in the same browser and choose <b>Refresh token report</b>. Opening the saved receipt alone shows the old result.</p></li>
@@ -1133,6 +1134,9 @@
         assessment_version: report.assessment_version || '',
         source_observed_at: report.source_observed_at || null,
         control_observation: report.control_observation || null,
+        token_history: report.token_history || null,
+        ...(report.pool_liquidity ? {pool_liquidity: report.pool_liquidity} : {}),
+        market_source: report.market_source || null,
         source_status: report.source_status || 'unknown',
         identity: report.identity || {},
         meta: report.meta || [],
@@ -1379,7 +1383,9 @@
         changes.push(`Caution level changed from ${(previous.level || 'unknown').toUpperCase()} to ${(current.level || 'unknown').toUpperCase()}.`);
       }
 
-      const watchedMeta = ['supply', 'top liquidity', 'top venue', 'open source', 'metadata mutable'];
+      const watchedMeta = current.network_id === 'solana'
+        ? ['supply', 'metadata mutable']
+        : ['supply', 'top liquidity', 'top venue', 'open source', 'metadata mutable'];
       const previousMeta = metaMap(previous);
       const currentMeta = metaMap(current);
       watchedMeta.forEach((label) => {
@@ -1390,6 +1396,10 @@
         }
       });
 
+      const market = window.VectoraMarketHistory?.compare(previous,current);
+      if (market?.available) for (const metric of [market.share,market.total,market.single]) {
+        if (metric.change !== null && metric.change !== 0) changes.push(metric.label + ' · ' + window.VectoraMarketHistory.delta(metric));
+      }
       const previousReasons = reasonSet(previous);
       const currentReasons = reasonSet(current);
       const addedReasons = [...currentReasons].filter((value) => !previousReasons.has(value)).slice(0, 2);
@@ -1429,7 +1439,7 @@
 
     function renderMeta(item) {
       const report = item.last_report || {};
-      const meta = Array.isArray(report.meta) ? report.meta.slice(0, 4) : [];
+      const meta = Array.isArray(report.meta) ? report.meta.filter(m=>['Token','Supply','Jupiter top-holder share','Jupiter token liquidity','Top liquidity','Market source'].includes(m.label) || report.network_id!=='solana').slice(0, 6) : [];
       if (!meta.length) return '';
       return `<div class="pill-grid">${meta.map((entry) => `<div class="pill"><b>${entry.label || ''}</b>${entry.value || 'Unknown'}</div>`).join('')}</div>`;
     }
@@ -1471,7 +1481,7 @@
               const changeLabel = state.badge || state.label;
               const changes = !issue ? buildChangeDetails(previousEntry, entry) : [];
               const scopeNote = state.badge
-                ? 'Compared mint and freeze authority only. The rest of the report could not be compared.'
+                ? 'Only supported readings are compared. Open the two receipts to review coverage.'
                 : issue || 'No changes in compared fields. Missing evidence is not covered.';
               return `
                 <li class="history-item">
@@ -1502,6 +1512,17 @@
       `;
     }
 
+    function marketSummary(previous, current) {
+      const api = window.VectoraMarketHistory, market = api?.compare(previous,current);
+      if (!market || ![previous,current].some(r => r?.token_history || r?.pool_liquidity)) return '';
+      const display = m => window.VectoraJourney.html(m.reason || api.delta(m));
+      return `<div class="diff-box"><strong>Reported holder share and liquidity</strong>
+        <div>Jupiter top-holder share · ${display(market.share)}</div>
+        <div>Jupiter token liquidity · ${display(market.total)}</div>
+        <div>Selected pool · ${display(market.single)}</div>
+        <div class="quiet">Changes cover the last two saved records. Open the comparison for sources and dates.</div></div>`;
+    }
+
     function renderDiff(item) {
       const current = item.last_report || {};
       const previous = previousSnapshot(item);
@@ -1526,9 +1547,9 @@
         const output=controls.changes.length
           ? controls.changes.map(field=>`${field==='mint_authority'?'Mint':'Freeze'} authority: ${escape(a[field] ?? 'none')} → ${escape(b[field] ?? 'none')}`).join('<br>')
           : 'Mint and freeze authority matched at both checks.';
-        return `<div class="diff-box" ${attributes} data-comparison="available"><strong>Finalized mint controls only</strong><div>${output}</div><div class="quiet">${formatDate(a.source_observed_at)} → ${formatDate(b.source_observed_at)}<br>Finalized slots ${a.slot} → ${b.slot}. Broader comparison unavailable. ${escape(issue)} Liquidity, sellability and overall safety are outside this comparison.</div></div>`;
+        return `<div class="diff-box" ${attributes} data-comparison="available"><strong>Finalized mint controls only</strong><div>${output}</div><div class="quiet">${formatDate(a.source_observed_at)} → ${formatDate(b.source_observed_at)}<br>Finalized slots ${a.slot} → ${b.slot}. The overall assessment cannot be compared. ${escape(issue)} The authority check does not establish sellability or safety.</div></div>`;
       }
-      if (issue) return `<div class="diff-box" ${attributes} data-comparison="unavailable"><strong>Comparison unavailable</strong><div class="quiet">${window.VectoraJourney.html(issue)}</div></div>`;
+      if (issue) return `<div class="diff-box" ${attributes} data-comparison="unavailable"><strong>Overall comparison unavailable</strong><div class="quiet">${window.VectoraJourney.html(issue)}</div></div>`;
 
       if (!changes.length) {
         return `
@@ -1562,6 +1583,13 @@
 
       if (window.VectoraJourney.comparisonIssue(previous, current)) {
         const controls = window.VectoraJourney.controlComparison(previous, current);
+        const market = window.VectoraMarketHistory?.compare(previous,current);
+        if (market?.available) {
+          const anyChange = (controls.eligible && controls.changes.length>0) ||
+            [market.share,market.total,market.single].some(m=>m.change!==null && m.change!==0);
+          return {label:anyChange?'Changed':'No change', badge:anyChange?'Saved readings changed':'Matched where comparable',
+            className:anyChange?'change-hit':'change-none',time:current.checked_at_utc||''};
+        }
         if (!controls.eligible) return {label: 'Not comparable', className: 'change-pending', time: ''};
         // Filter by the eligible fields while showing their scope in the badge.
         const changed = controls.changes.length > 0;
@@ -1768,6 +1796,7 @@
               <strong>${decision.label}</strong>
               ${decision.text}
             </div>
+            ${marketSummary(previousSnapshot(item),report)}
             ${renderDiff(item)}
             ${renderHistory(item)}
             <details class="vx-evidence"><summary>Details and sources</summary>
