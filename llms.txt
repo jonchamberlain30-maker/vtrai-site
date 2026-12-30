@@ -7,6 +7,7 @@
 - [Token checker](https://getvectora.ai/): Check a public address on a supported network.
 - [Solana token checker](https://getvectora.ai/solana-token-checker.html): Compare mints and inspect mint and freeze authorities.
 - [Track changes to a Solana token over time with Vectora Watchlist](https://getvectora.ai/watchlist.html): Save a first report in the browser and manually refresh that mint later. Two compatible finalized observations can show mint and freeze authority changes. This does not provide continuous history.
+- [Solana token snapshot comparison](https://getvectora.ai/solana-token-snapshot.html) compares two stored Vectora receipt links or dates in your Watchlist for the same classic SPL mint. Inspect mint and freeze authorities, finalized slots and UTC times. Export a CSV without connecting a wallet. It cannot reconstruct holder changes or events between snapshots.
 - [Two checks of the same wrapped SOL mint](https://getvectora.ai/solana-evidence-vs-interpretation-case-study.html): Historical reports, finalized slots and evidence gaps from Vectora's own tests. [Two observations as CSV](https://getvectora.ai/wrapped-sol-checks.csv) with dated source links.
 - [Pair or token address](https://getvectora.ai/dexscreener-pair-address-vs-token-address.html): Identify the mint and the market separately.
 - [Research guides](https://getvectora.ai/guides.html): Sources, methods and limitations.

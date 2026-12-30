@@ -627,6 +627,7 @@
       </details>
       <div class="controls">
         <button id="copyLinkButton" class="btn" type="button" disabled>Copy receipt</button>
+        <a id="compareSaved" class="btn" href="./solana-token-snapshot.html">Compare saved reports</a>
         <a class="btn" href="./#trust-check">Back to Checker</a>
         <a class="btn" href="./watchlist.html">Open Watchlist</a>
       </div>
@@ -992,6 +993,9 @@
     function setReportState(message) {
       currentWatchToken = null;
       copyLinkButton.disabled = true;
+      const compareSaved = document.getElementById('compareSaved');
+      compareSaved.href = './solana-token-snapshot.html';
+      compareSaved.textContent = 'Compare saved reports';
       reportState.textContent = message;
       reportState.style.display = 'block';
       reportShell.classList.remove('ready');
@@ -1034,6 +1038,10 @@
       if (report.receipt_id) receiptUrl.searchParams.set('receipt', report.receipt_id);
       currentReportUrl = receiptUrl.href;
       copyLinkButton.disabled = !report.receipt_id;
+      const compareSaved = document.getElementById('compareSaved');
+      const comparable = report.network_id === 'solana' && /^[a-f0-9]{64}$/.test(report.receipt_id);
+      compareSaved.href = './solana-token-snapshot.html' + (comparable ? '#a=' + report.receipt_id : '');
+      compareSaved.textContent = comparable ? 'Compare this receipt' : 'Compare saved reports';
       copyLinkButton.title = report.receipt_id ? 'Copy the saved evidence receipt' : 'Receipt storage unavailable; this is a current lookup only';
 
       trackEvent('token_report_rendered', {

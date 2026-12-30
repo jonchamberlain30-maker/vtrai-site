@@ -995,6 +995,7 @@
     <section id="watchlistGrid" class="grid"></section>
     <section class="watch-how" aria-labelledby="track-a-mint">
       <h2 id="track-a-mint">How to compare two checks of the same mint</h2>
+      <p>Have two saved reports? <a href="./solana-token-snapshot.html">Choose any two dates and export a comparison</a> without running a fresh check.</p>
       <ol role="list">
         <li><strong>Save the first report</strong><p>Enter the full mint address in the <a href="./solana-token-checker.html">Solana token checker</a>. Choose <b>Save for change checks</b> on the report to keep a dated copy in this browser.</p></li>
         <li><strong>Refresh on your next visit</strong><p>Open Watchlist in the same browser and choose <b>Refresh token report</b>. Opening the saved receipt alone shows the old result.</p></li>
@@ -1733,6 +1734,9 @@
         const trend = trendState(item);
         const decision = decisionState(item);
         const historyCount = getReportHistory(item).length;
+        const previousID = previousSnapshot(item)?.receipt_id;
+        const comparePair = report.network_id === 'solana' && previousID !== report.receipt_id &&
+          [previousID,report.receipt_id].every(v => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v));
         const reportUrl = buildReportUrl(item);
         const shareLabel = report.receipt_id ? 'Share saved receipt' : 'Share fresh lookup link';
         const scheduled = item.scheduled_requested || scheduledWatchKeys.has(buildWatchKey(item.network_id, item.address));
@@ -1774,6 +1778,7 @@
             </details>
             <div class="actions">
               <a class="btn" href="${reportUrl}">${report.receipt_id ? 'Open saved receipt' : 'Run a fresh check'}</a>
+              ${comparePair ? `<a class="btn" href="./solana-token-snapshot.html#a=${previousID}&amp;b=${report.receipt_id}">Compare last two checks</a>` : ''}
               <a class="btn" href="${buildUpdatesUrl(item)}">Open Updates Desk</a>
               ${monitorQueueReady ? `<button class="btn" type="button" data-request-monitoring-key="${watchKey}" ${scheduled ? 'disabled' : ''}>${scheduled ? 'Scheduled' : 'Request scheduled monitoring'}</button>` : ''}
               <button class="btn" type="button" data-copy-manifest-key="${watchKey}">Copy Manifest Entry</button>

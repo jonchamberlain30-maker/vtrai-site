@@ -34,14 +34,18 @@
       "description": "A practical explanation of Solana mint authority and freeze authority, what revocation means, and how traders can interpret those control signals.",
       "author": {
         "@type": "Organization",
+        "@id": "https://getvectora.ai/#organization",
+        "url": "https://getvectora.ai/",
         "name": "Vectora"
       },
       "publisher": {
         "@type": "Organization",
+        "@id": "https://getvectora.ai/#organization",
+        "url": "https://getvectora.ai/",
         "name": "Vectora"
       },
       "datePublished": "2026-03-23",
-      "dateModified": "2026-03-25",
+      "dateModified": "2026-12-30",
       "mainEntityOfPage": "https://getvectora.ai/mint-authority-freeze-authority.html"
     }
   </script>
@@ -112,321 +116,57 @@
     }
   </script>
   <title>What Mint Authority And Freeze Authority Mean On Solana | Vectora</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215b">
+  <script defer src="./assets/vectora-ui.js?v=1215"></script>
   <style>
-    :root {
-      --bg: #060b15;
-      --ink: #e8f8ff;
-      --muted: #9db3c8;
-      --line: #253756;
-      --card: rgba(10, 17, 33, 0.78);
-      --cyan: #4deaff;
-      --warn: #ffbfd0;
-      --good: #4ae3b5;
+    .wrap > section + section {margin-top:22px}
+    .wrap .hero p {max-width:75ch}
+    .wrap :is(h2, h3) {margin-bottom:12px}
+    .wrap ol {padding-left:20px}
+    .wrap a:not(.btn):hover {text-decoration:underline}
+    .wrap .btn {text-align:center}
+    .wrap .warn {border-left:2px solid var(--warn);margin-top:16px;padding-left:16px;color:var(--warn);font-size:15px}
+    .wrap .ok {color:var(--good)}
+    .wrap table {border-collapse:collapse;width:100%;font:15px/1.55 system-ui,sans-serif;color:var(--muted)}
+    .wrap th, .wrap td {text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+    .wrap th {color:var(--ink);font-weight:600}
+    .wrap :is(th,td):first-child {padding-left:0}
+    .wrap :is(th,td):last-child {padding-right:0}
+    .wrap .faq-item {padding:18px 0 0;border-top:1px solid var(--line);margin-top:18px}
+    .wrap .faq-item p {margin-top:6px}
+    @media(max-width:540px) {
+      .wrap table {font-size:13px}
+      .wrap th, .wrap td {padding:10px 5px;hyphens:auto}
+      .wrap .cta .btn {width:100%}
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Space Grotesk", sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(900px 520px at 0% -10%, rgba(77,234,255,0.14), transparent 55%),
-        radial-gradient(780px 520px at 100% 110%, rgba(157,124,255,0.12), transparent 58%),
-        var(--bg);
-    }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 18px 48px; }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 60;
-      overflow: visible;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      background: var(--card);
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      order: -1;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .top-actions > a { color: var(--cyan); text-decoration: none; }
-    .brand-buy-link {
-      color: inherit;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
-    .brand-buy-link:hover { color: var(--cyan); }
-
-    .site-menu {
-      position: relative;
-      order: -1;
-    }
-    .site-menu summary {
-      list-style: none;
-      cursor: pointer;
-      width: 46px;
-      height: 42px;
-      border: 1px solid rgba(77, 234, 255, 0.2);
-      border-radius: 11px;
-      padding: 0;
-      background: rgba(18, 30, 52, 0.72);
-      color: transparent;
-      font-size: 0;
-      line-height: 0;
-      user-select: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .site-menu summary::-webkit-details-marker { display: none; }
-    .site-menu summary::before {
-      content: "";
-      width: 18px;
-      height: 2px;
-      border-radius: 999px;
-      background: var(--cyan);
-      box-shadow: 0 -6px 0 var(--cyan), 0 6px 0 var(--cyan);
-    }
-    .site-menu summary::after { content: none; }
-    .site-menu[open] summary {
-      border-color: rgba(77, 234, 255, 0.45);
-      background: rgba(15, 26, 48, 0.88);
-    }
-    .menu-panel {
-      position: absolute;
-      left: 0;
-      right: auto;
-      top: calc(100% + 10px);
-      width: min(360px, calc(100vw - 64px));
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(8, 14, 29, 0.98);
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
-      z-index: 80;
-    }
-    .menu-group {
-      border: 1px solid rgba(77, 234, 255, 0.14);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: rgba(12, 21, 40, 0.78);
-    }
-    .menu-group-title {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--cyan);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .site-menu .menu-group a {
-      display: block;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 5px 0;
-      font-size: 0.9rem;
-      line-height: 1.35;
-    }
-    .site-menu .menu-group a:hover { color: var(--cyan); }
-    .card a:not(.btn), .hero a:not(.btn), .footer a {
-      color: var(--cyan);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(77, 234, 255, 0.42);
-    }
-    .hero, .card {
-      margin-top: 12px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--card);
-      padding: 20px;
-    }
-    .hero h1 { margin: 0; font-size: 2rem; }
-    .hero p, p, li, td, th { color: var(--muted); line-height: 1.58; font-size: 0.95rem; }
-    h2 { margin: 0 0 10px; font-size: 1.08rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .chip {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 10px;
-      background: rgba(18, 30, 52, 0.72);
-      font-size: 0.82rem;
-    }
-    .cta {
-      margin-top: 14px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      color: #031019;
-      background: linear-gradient(90deg, var(--cyan), #86e8ff);
-      font-weight: 700;
-      padding: 10px 15px;
-      border-radius: 11px;
-      font-size: 0.92rem;
-    }
-    .btn.secondary {
-      color: var(--ink);
-      background: rgba(16, 28, 52, 0.7);
-      border: 1px solid rgba(77, 234, 255, 0.2);
-    }
-    .warn {
-      margin-top: 12px;
-      border: 1px solid #4c2a37;
-      border-radius: 12px;
-      background: rgba(58, 20, 33, 0.44);
-      color: var(--warn);
-      padding: 10px;
-      font-size: 0.88rem;
-    }
-    ul { margin: 0; padding-left: 18px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-    }
-    th, td {
-      border: 1px solid rgba(77, 234, 255, 0.18);
-      padding: 10px;
-      text-align: left;
-      vertical-align: top;
-      background: rgba(8, 15, 30, 0.55);
-    }
-    th { color: var(--ink); }
-    .ok { color: var(--good); }
-    .footer {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 0.84rem;
-      text-align: center;
-    }
-    .gecko-strip {
-      margin-top: 14px;
-      border: 1px solid rgba(77, 234, 255, 0.22);
-      border-radius: 12px;
-      background: rgba(8, 15, 30, 0.72);
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .gecko-strip-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .gecko-strip-brand img {
-      height: 22px;
-      width: auto;
-      display: block;
-    }
-    .gecko-strip-brand p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .gecko-strip-link {
-      text-decoration: none;
-      color: #031019;
-      background: linear-gradient(90deg, var(--cyan), #86e8ff);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    @media (max-width: 860px) {
-      .top { align-items: flex-start; }
-      .top-actions {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 1.7rem; }
+    @media(max-width:355px) {
+      .vx .vx-watch {padding-inline:7px}
+      .vx .vx-watch svg {display:none}
     }
   </style>
-  <link rel="stylesheet" href="./assets/vectora-motion-20260519-radical.css" />
 </head>
-<body>
-  <main class="wrap">
-    <div class="top">
-      <a class="brand-buy-link" href="./buy-and-verify.html" aria-label="Buy Vectora token through the verified path"><strong>Mint And Freeze Authority Guide</strong></a>
-      <div class="top-actions">
-        <a href="./">Home</a>
-        <details class="site-menu">
-          <summary aria-label="Open site menu">☰</summary>
-          <div class="menu-panel">
-            <div class="menu-group">
-              <span class="menu-group-title">Product</span>
-              <a href="./#trust-check">Open Trust Check</a>
-              <a href="./open-preview.html">Open Preview</a>
-              <a href="./buy-and-verify.html">Buy &amp; Verify</a>
-              <a href="./watchlist.html">Watchlist</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Guides</span>
-              <a href="./guides.html">Guides Hub</a>
-              <a href="./verify-token.html">Verification Guide</a>
-              <a href="./solana-token-checker.html">Solana Token Checker</a>
-              <a href="./solana-mint-authority.html">Mint Authority Guide</a>
-            </div>
-            <div class="menu-group">
-              <span class="menu-group-title">Project</span>
-              <a href="./lab.html">Lab / Build Log</a>
-              <a href="./proof.html">Proof Pack</a>
-              <a href="./token-info.html">Token Info</a>
-              <a href="./updates.html">Updates</a>
-              <a href="./about.html">About &amp; Affiliation</a>
-              <a href="./whitepaper.html">Whitepaper</a>
-            </div>
-          </div>
-        </details>
-      </div>
+<body class="vx reading">
+  <a href="#content" class="vx-skip">Skip to content</a>
+  <header class="vx-header"><div class="vx-wrap">
+    <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav class="vx-links" aria-label="Primary"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare addresses</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a></nav>
+    <div class="vx-actions">
+      <a class="vx-watch" href="./watchlist.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 3.05 6.32L22 9.27l-5 4.87L18.2 21 12 17.75 5.8 21 7 14.14 2 9.27l6.95-.95Z"/></svg>Watchlist<span id="vx-count" hidden></span></a>
+      <details class="vx-menu"><summary aria-label="Navigation menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="./#trust-check">Token checker</a><a href="./solana-token-checker.html#compare-mints">Compare addresses</a><a href="./guides.html" aria-current="page">Guides</a><a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a></nav>
+      </details>
     </div>
-
+  </div></header>
+  <main class="wrap" id="content">
     <section class="hero">
-      <h1>What Mint Authority And Freeze Authority Mean On Solana</h1>
-      <p>These two signals are easy to repeat and easy to misunderstand. Mint authority controls whether more supply can be created. Freeze authority controls whether token accounts can be frozen. Neither signal should be read in isolation, but both matter because they shape how much control still sits above holders before anyone buys a token.</p>
-      <div class="chips">
-        <span class="chip">Mint authority = supply control</span>
-        <span class="chip">Freeze authority = account control</span>
-        <span class="chip">Revoked is usually cleaner</span>
-        <span class="chip">Context still matters</span>
-      </div>
+      <div class="eyebrow">Vectora guide · Solana</div>
+      <h1>Mint authority and freeze authority on Solana</h1>
+      <p>Mint authority lets an address issue more tokens. Freeze authority lets an address freeze or thaw individual token accounts. A project can give up one permission and keep the other.</p>
       <div class="cta">
-        <a class="btn tracked-link" href="./#trust-check" data-label="authority_guide_trust_check">Open Trust Check</a>
-        <a class="btn secondary tracked-link" href="./solana-mint-authority.html" data-label="authority_guide_exact_mint">Read Mint Authority Guide</a>
-        <a class="btn secondary tracked-link" href="./solana-token-checker.html" data-label="authority_guide_related_solana">Read Solana Guide</a>
+        <a class="btn gold tracked-link" href="./#trust-check" data-label="authority_guide_trust_check">Check a token</a>
+        <a class="btn secondary tracked-link" href="./solana-mint-authority.html" data-label="authority_guide_exact_mint">Mint authority guide</a>
+        <a class="btn secondary tracked-link" href="./solana-token-checker.html" data-label="authority_guide_related_solana">Solana token checker</a>
       </div>
     </section>
 
@@ -487,10 +227,11 @@
       </article>
       <article class="card">
         <h2>Where Vectora Helps</h2>
-        <p>Vectora is useful because it pulls control risk back into the main decision path. Instead of making users open five tabs to decode authorities, it pushes them toward one first-pass trust check and then into proof links only if the route still makes sense.</p>
-        <p>If you only need the supply-control side first, start with the focused <a class="tracked-link" href="./solana-mint-authority.html" data-label="authority_guide_inline_mint">Solana mint authority guide</a> and then come back here for the wider control picture.</p>
+        <p>Save a report in the <a class="tracked-link" href="./solana-token-checker.html" data-label="authority_guide_inline_checker">Solana token checker</a>, then check the same mint again later. <a class="tracked-link" href="./solana-token-snapshot.html" data-label="authority_guide_compare_snapshots">Compare both snapshots</a> to see which authority addresses changed or stayed the same.</p>
+        <p>The comparison covers only mint and freeze authority for a classic SPL mint on Solana mainnet. To see whether a specific account is frozen, check that account’s state separately.</p>
+        <p>For more on supply, read the <a class="tracked-link" href="./solana-mint-authority.html" data-label="authority_guide_inline_mint">Solana mint authority guide</a>.</p>
         <div class="cta">
-          <a class="btn tracked-link" href="./#trust-check" data-label="authority_guide_open_tool">Check A Token</a>
+          <a class="btn gold tracked-link" href="./#trust-check" data-label="authority_guide_open_tool">Check a token</a>
           <a class="btn secondary tracked-link" href="./proof.html" data-label="authority_guide_proof">Open Proof Pack</a>
         </div>
       </article>
@@ -498,19 +239,19 @@
 
     <section class="card">
       <h2>Authority Guide FAQ</h2>
-      <div class="proof">
+      <div class="faq-item">
         <strong>What is mint authority on Solana?</strong>
         <p>Mint authority is the permission that allows new token supply to be created. If it remains active, total supply can still potentially change later.</p>
       </div>
-      <div class="proof">
+      <div class="faq-item">
         <strong>What is freeze authority on Solana?</strong>
         <p>Freeze authority is the permission that allows token accounts to be frozen. If it remains active, token mobility can still be controlled through that authority.</p>
       </div>
-      <div class="proof">
+      <div class="faq-item">
         <strong>Is revoked mint authority or freeze authority better?</strong>
         <p>Usually yes. Revoked authority removes obvious control levers, but it still does not settle the full verification question on its own.</p>
       </div>
-      <div class="proof">
+      <div class="faq-item">
         <strong>Does active authority mean the token is a scam?</strong>
         <p>Not automatically. It means more questions are needed. If the project does not explain why authority remains active, treat that as a trust cost.</p>
       </div>
@@ -520,16 +261,16 @@
       </div>
     </section>
 
-    <section class="gecko-strip" aria-label="Official pool status">
-      <div class="gecko-strip-brand">
-        <strong>Verified pool route</strong>
-        <p>Raydium confirms the official VTRAI/USDC pool. External tracker indexing is still pending.</p>
-      </div>
-      <a class="gecko-strip-link tracked-link" href="https://raydium.io/swap/?inputMint=sol&outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J" data-label="authority_guide_gecko_badge" target="_blank" rel="noreferrer">Open Verified Raydium Route</a>
+    <section class="related" aria-label="Vectora project pool">
+      <a class="tracked-link" href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=Ly4h6n9V4G2N7iBzM4zDmxSFtPYL4L4KbXZjeGf6x2J" data-label="authority_guide_gecko_badge" target="_blank" rel="noreferrer">Vectora project token · VTRAI on Raydium ↗</a>
     </section>
-
-    <p class="footer">Vectora publishes verification context, not guarantees. Always confirm the exact contract before trading.</p>
   </main>
+  <footer class="vx-footer"><div class="vx-wrap"><a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
+    <nav aria-label="Footer">
+      <a href="./about.html">About</a><a href="./vtrai.html">VTRAI</a><a href="./token-info.html">Token info</a><a href="./proof.html">Proof</a><a href="./updates.html">Updates</a><a href="./pilot.html?utm_source=site" >Feedback</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./contact.html">Contact</a>
+    </nav></div>
+    <p class="vx-wrap">Use public addresses only. A token check cannot establish safety or guarantee a trade.</p>
+  </footer>
   <script>
     const PAGE_NAME = 'mint_authority_freeze_authority';
     function trackEvent(name, params = {}) {
@@ -547,7 +288,5 @@
       });
     });
   </script>
-  <script src="./assets/brand-buy-tracking.js" defer></script>
-  <script src="./assets/vectora-motion-20260519-radical.js" defer></script>
 </body>
 </html>
