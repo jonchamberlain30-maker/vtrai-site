@@ -3,30 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Save watched tokens on this device, return to refresh trust reports, and compare what changed before acting." />
+  <meta name="description" content="Save a Solana token report in your browser. Refresh the same mint later to compare mint and freeze authority across two dated checks. Free, no wallet required." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#050912" />
   <link rel="canonical" href="https://getvectora.ai/watchlist.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vectora" />
-  <meta property="og:title" content="Vectora | Device Watchlist" />
-  <meta property="og:description" content="Save watched tokens on this device, return to refresh trust reports, and compare what changed before acting." />
+  <meta property="og:title" content="Track Solana Token Changes Over Time | Vectora Watchlist" />
+  <meta property="og:description" content="Save a Solana token report in your browser. Refresh the same mint later to compare mint and freeze authority across two dated checks. Free, no wallet required." />
   <meta property="og:url" content="https://getvectora.ai/watchlist.html" />
   <meta property="og:image" content="https://getvectora.ai/assets/vtrai-x-header-2026-03-28-fast.jpg" />
   <meta property="og:image:alt" content="Vectora device watchlist" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vectora | Device Watchlist" />
-  <meta name="twitter:description" content="Save watched tokens on this device, return to refresh trust reports, and compare what changed before acting." />
+  <meta name="twitter:title" content="Track Solana Token Changes Over Time | Vectora Watchlist" />
+  <meta name="twitter:description" content="Save a Solana token report in your browser. Refresh the same mint later to compare mint and freeze authority across two dated checks. Free, no wallet required." />
   <meta name="twitter:image" content="https://getvectora.ai/assets/vtrai-x-header-2026-03-28-fast.jpg" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Vectora Device Watchlist",
+      "name": "Vectora Watchlist",
+      "@id": "https://getvectora.ai/watchlist.html#app",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+      "featureList": [
+        "Save dated token reports in this browser",
+        "Compare mint and freeze authority on a manual Solana recheck when both observations qualify",
+        "Export and import a watchlist"
+      ],
+      "subjectOf": {
+        "@type": "Article",
+        "url": "https://getvectora.ai/solana-evidence-vs-interpretation-case-study.html",
+        "headline": "What changed between two Solana token checks?"
+      },
       "url": "https://getvectora.ai/watchlist.html",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
-      "description": "Save watched tokens on this device, return to refresh trust reports, and compare what changed before acting.",
+      "description": "Save a Solana token report in your browser. Refresh the same mint later to compare mint and freeze authority across two dated checks. Free, no wallet required.",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Vectora",
@@ -41,7 +54,7 @@
     gtag('js', new Date());
     gtag('config', 'G-YFD45VCN8J');
   </script>
-  <title>Vectora | Device Watchlist</title>
+  <title>Track Solana Token Changes Over Time | Vectora Watchlist</title>
   <style>
     :root {
       --bg-1: #050912;
@@ -844,9 +857,64 @@
   <script src="./assets/vectora-journey.js?v=20261130-1"></script>
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/vectora-ui.css?v=1215b">
+  <style>
+    .vx.watchlist:not(.no-saves) .first-check,
+    .vx.watchlist.no-saves .returning,
+    .vx.watchlist #watchlistGrid:empty {display:none}
+    .vx.watchlist.no-saves main.wrap .hero {
+      display:grid;grid-template-columns:1.09fr 1fr;gap:clamp(26px,5vw,68px);align-items:center
+    }
+    .watchlist .watch-start {min-width:0}
+    .watchlist .watch-kicker {color:var(--cyan);font-size:13px;font-weight:650;letter-spacing:.11em;text-transform:uppercase;margin:0 0 14px}
+    .vx.watchlist.no-saves .wrap h1 {font-size:clamp(36px,4.1vw,56px);text-wrap:balance}
+    .vx.watchlist .watch-start .sub {font-size:17px}
+    .watchlist .mint-form label {display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+    .watchlist .mint-fields {gap:8px}
+    .vx.watchlist .mint-fields .btn {flex-shrink:0;padding-inline:16px}
+    .vx.watchlist.no-saves .wrap .controls {margin-top:10px;gap:20px;align-items:center;font-size:14px}
+    .vx.watchlist.no-saves #importWatchlistButton {background:transparent;color:var(--cyan);padding:6px 0;border:0;box-shadow:none}
+    .vx.watchlist .watch-sample {
+      min-width:0;padding:clamp(18px,2.4vw,32px);background:linear-gradient(140deg,#122139,#0b1220 70%);
+      border:1px solid #2c405b;border-radius:20px
+    }
+    .vx.watchlist .watch-sample h2,.watch-how h2 {font-size:clamp(24px,2.3vw,32px);line-height:1.18;letter-spacing:-.04em;margin:0}
+    .watch-sample table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.35;margin:18px 0 15px;font-variant-numeric:tabular-nums}
+    .watch-sample th,.watch-sample td {border-bottom:1px solid #2a3851;padding:11px 0;text-align:right}
+    .watch-sample th:first-child {text-align:left;font-weight:450;color:#b8c5d9}
+    .watch-sample td {color:var(--good);font-weight:550}
+    .watch-sample .watch-gap td {color:#f4c78c}
+    .watch-sample .watch-gap .watch-value {color:var(--ink)}
+    .watch-sample a:hover,.watch-how a:hover {text-decoration:underline}
+    .vx.watchlist .wrap .watch-sample p {margin:0 0 14px;color:#c4cfe0}
+    .watch-sample .watch-proof {display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:550}
+    .watch-how {border-top:1px solid var(--line);margin:46px 0 18px;padding-top:32px}
+    .watch-how ol {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,46px);padding:0;margin:26px 0;list-style:none;counter-reset:step}
+    .watch-how li {counter-increment:step}
+    .watch-how li::before {content:'0' counter(step);color:var(--cyan);font-size:15px;font-weight:600;margin-right:10px}
+    .watch-how li strong {font-size:19px;letter-spacing:-.025em}
+    .vx.watchlist .wrap .watch-how p {margin:8px 0 0}
+    .watch-how details {border-top:1px solid var(--line);padding:16px 0}
+    .watch-how summary {font-weight:600}
+    .watch-how details p {max-width:80ch}
+    .vx.watchlist .icon-btn[data-refresh-key] {display:inline-flex;width:auto;height:auto;min-height:38px;gap:6px;padding-inline:12px}
+    .vx.watchlist .change-badge {overflow-wrap:anywhere}
+    @media (max-width:1000px) {
+      .vx.watchlist.no-saves main.wrap .hero,.watch-how ol {grid-template-columns:1fr}
+      .vx.watchlist.no-saves .wrap h1 {max-width:20ch}
+      .watchlist .mint-form {max-width:600px}
+    }
+    @media (max-width:480px) {
+      .watch-sample table {font-size:13px}
+      .watch-sample th:first-child {width:36%}
+      .watch-sample th,.watch-sample td {padding:10px 0}
+      .vx.watchlist .watch-start .sub {font-size:16px}
+      .watch-how {margin-top:32px}
+    }
+  </style>
+  <noscript><style>.watchlist .mint-form,.watchlist #importWatchlistButton{display:none}</style></noscript>
   <script defer src="./assets/vectora-ui.js?v=1215"></script>
 </head>
-<body class="vx watchlist">
+<body class="vx watchlist no-saves">
   <a href="#content" class="vx-skip">Skip to content</a>
   <header class="vx-header"><div class="vx-wrap">
     <a class="vx-brand" href="./"><img width="40" height="40" src="./assets/vtrai-token-mark-128.png" alt="">Vectora</a>
@@ -860,8 +928,21 @@
   </div></header>
   <main id="content" class="wrap">
     <section class="hero">
-      <h1>Your watchlist</h1>
-      <p class="sub">Saved in this browser. Refresh a token to compare it with your last check.</p>
+      <div class="watch-start">
+      <div class="watch-kicker first-check">Vectora Watchlist</div>
+      <h1 id="watch-heading">Track Solana token changes over time</h1>
+      <p class="sub first-check">Save a first report in Vectora’s free Watchlist. Refresh the same mint in this browser later to see if the power to issue tokens or freeze accounts changed. No wallet needed.</p>
+      <p class="sub returning">Saved in this browser. Choose <b>Refresh token report</b> to compare with your last check.</p>
+      <form class="mint-form first-check" action="./#trust-check" method="get">
+        <label for="watch-mint">Solana mint address</label>
+        <div class="mint-fields">
+          <input id="watch-mint" name="address" type="text" required pattern="\s*[1-9A-HJ-NP-Za-km-z]{32,44}\s*" title="Paste a public Solana mint address (32–44 base58 characters)." placeholder="Paste the full mint address" spellcheck="false" autocomplete="off" autocapitalize="none">
+          <button class="btn" type="submit">Check this mint</button>
+        </div>
+        <input type="hidden" name="network" value="solana">
+        <input type="hidden" name="autocheck" value="1">
+      </form>
+      <noscript><p>Enable JavaScript to check a mint or open your saved list. You can read the historical example below without it.</p></noscript>
       <div class="controls">
         <button id="refreshAllButton" class="btn" type="button">Refresh all</button>
         <a class="btn" href="./#trust-check">Check another token</a>
@@ -890,10 +971,45 @@
         <button id="clearWatchlistButton" class="btn destructive" type="button">Clear watchlist</button>
       </div>
       </details>
-      <div id="watchlistState" role="status" class="state">Loading saved watchlist...</div>
+      <div id="watchlistState" role="status" class="state"></div>
+      </div>
+      <aside class="watch-sample first-check" aria-labelledby="watch-example">
+        <div class="watch-kicker">Historical example · 2026</div>
+        <h2 id="watch-example">Wrapped SOL, 79 days apart</h2>
+        <table aria-label="Two historical Vectora checks of the same wrapped SOL mint">
+          <thead><tr><th scope="col">Reading</th><th scope="col"><time datetime="2026-09-12">12 Sep</time></th><th scope="col"><time datetime="2026-11-30">30 Nov</time></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mint authority</th><td>None</td><td>None</td></tr>
+            <tr><th scope="row">Freeze authority</th><td>None</td><td>None</td></tr>
+            <tr class="watch-gap"><th scope="row">Pool liquidity</th><td>Unknown</td><td class="watch-value">$18.02M</td></tr>
+          </tbody>
+        </table>
+        <p>Both authority readings matched. Did liquidity rise? Only November had a pool figure, so we can’t tell.</p>
+        <div class="watch-proof">
+          <a href="./solana-evidence-vs-interpretation-case-study.html#wrapped-sol-example">See both reports →</a>
+          <a download href="./wrapped-sol-checks.csv">Download data (CSV)</a>
+        </div>
+      </aside>
     </section>
 
     <section id="watchlistGrid" class="grid"></section>
+    <section class="watch-how" aria-labelledby="track-a-mint">
+      <h2 id="track-a-mint">How to compare two checks of the same mint</h2>
+      <ol role="list">
+        <li><strong>Save the first report</strong><p>Enter the full mint address in the <a href="./solana-token-checker.html">Solana token checker</a>. Choose <b>Save for change checks</b> on the report to keep a dated copy in this browser.</p></li>
+        <li><strong>Refresh on your next visit</strong><p>Open Watchlist in the same browser and choose <b>Refresh token report</b>. Opening the saved receipt alone shows the old result.</p></li>
+        <li><strong>Read the difference</strong><p>Check the new result against the previous one. <b>Finalized mint controls only</b> covers mint and freeze authority at two Solana slots. A missing reading stays unknown.</p></li>
+      </ol>
+      <details>
+        <summary>Can I see every change between checks?</summary>
+        <p>No. Saving a report starts a history of manual checks. Vectora can compare two compatible, dated observations of the same mint, but it can miss changes in between. Matching authorities tell you nothing about price, liquidity or holder movements.</p>
+        <p>In our <a href="./solana-evidence-vs-interpretation-case-study.html">wrapped SOL example</a>, both reports returned a value of “none” for each authority. That’s a reading you can compare. A missing result leaves the question open.</p>
+      </details>
+      <details>
+        <summary>Where are my earlier checks saved?</summary>
+        <p>Watchlist keeps up to 12 snapshots per token in this browser. Open <b>Snapshot history</b> for the latest five. Before changing devices or clearing site data, open <b>Filters, sorting and more</b> and choose <b>Export watchlist</b>. Use <b>Import watchlist</b> to restore that file.</p>
+      </details>
+    </section>
 
 
   </main>
@@ -1349,9 +1465,13 @@
               const previousEntry = history[index + 1] || null;
               const liquidity = (entry.meta || []).find((meta) => String(meta.label || '').toLowerCase() === 'top liquidity');
               const issue = window.VectoraJourney.comparisonIssue(previousEntry, entry);
+              const state = comparisonState(previousEntry, entry);
+              const changeClass = state.className;
+              const changeLabel = state.badge || state.label;
               const changes = !issue ? buildChangeDetails(previousEntry, entry) : [];
-              const changeClass = issue ? 'change-pending' : (changes.length ? 'change-hit' : 'change-none');
-              const changeLabel = issue ? 'Not comparable' : (changes.length ? 'Changed' : 'No verified field changes');
+              const scopeNote = state.badge
+                ? 'Compared mint and freeze authority only. The rest of the report could not be compared.'
+                : issue || 'No changes in compared fields. Missing evidence is not covered.';
               return `
                 <li class="history-item">
                   <div class="history-item-head">
@@ -1368,7 +1488,7 @@
                         <strong>Compared with ${formatDate(previousEntry.checked_at_utc)}</strong>
                         ${changes.length
                           ? `<ul class="history-diff-list">${changes.slice(0, 4).map((change) => `<li>${change}</li>`).join('')}</ul>`
-                          : `<div class="history-item-sub">${window.VectoraJourney.html(issue || 'No changes in compared fields; missing evidence is not covered.')}</div>`
+                          : `<div class="history-item-sub">${window.VectoraJourney.html(scopeNote)}</div>`
                         }
                       </div>
                     </div>
@@ -1403,9 +1523,9 @@
         const escape=window.VectoraJourney.html;
         const a=previous.control_observation,b=current.control_observation;
         const output=controls.changes.length
-          ? controls.changes.map(field=>`${field==='mint_authority'?'Mint':'Freeze'} authority: ${escape(a[field] || 'revoked')} → ${escape(b[field] || 'revoked')}`).join('<br>')
-          : 'No verified material change in mint or freeze authority.';
-        return `<div class="diff-box" ${attributes} data-comparison="available"><strong>Finalized mint controls only</strong><div>${output}</div><div class="quiet">Finalized slots ${a.slot} → ${b.slot}. Broader comparison unavailable: ${escape(issue)} This does not compare liquidity, sellability or overall safety.</div></div>`;
+          ? controls.changes.map(field=>`${field==='mint_authority'?'Mint':'Freeze'} authority: ${escape(a[field] ?? 'none')} → ${escape(b[field] ?? 'none')}`).join('<br>')
+          : 'Mint and freeze authority matched at both checks.';
+        return `<div class="diff-box" ${attributes} data-comparison="available"><strong>Finalized mint controls only</strong><div>${output}</div><div class="quiet">${formatDate(a.source_observed_at)} → ${formatDate(b.source_observed_at)}<br>Finalized slots ${a.slot} → ${b.slot}. Broader comparison unavailable. ${escape(issue)} Liquidity, sellability and overall safety are outside this comparison.</div></div>`;
       }
       if (issue) return `<div class="diff-box" ${attributes} data-comparison="unavailable"><strong>Comparison unavailable</strong><div class="quiet">${window.VectoraJourney.html(issue)}</div></div>`;
 
@@ -1427,8 +1547,10 @@
     }
 
     function diffState(item) {
-      const current = item.last_report || {};
-      const previous = previousSnapshot(item);
+      return comparisonState(previousSnapshot(item), item.last_report || {});
+    }
+
+    function comparisonState(previous, current) {
       if (!current.address || !previous || !previous.address) {
         return {
           label: 'Baseline only',
@@ -1437,7 +1559,18 @@
         };
       }
 
-      if (window.VectoraJourney.comparisonIssue(previous, current)) return {label: 'Not comparable', className: 'change-pending', time: ''};
+      if (window.VectoraJourney.comparisonIssue(previous, current)) {
+        const controls = window.VectoraJourney.controlComparison(previous, current);
+        if (!controls.eligible) return {label: 'Not comparable', className: 'change-pending', time: ''};
+        // Filter by the eligible fields while showing their scope in the badge.
+        const changed = controls.changes.length > 0;
+        return {
+          label: changed ? 'Changed' : 'No change',
+          badge: changed ? 'Mint controls changed' : 'Mint controls unchanged',
+          className: changed ? 'change-hit' : 'change-none',
+          time: current.checked_at_utc || '',
+        };
+      }
       const changes = buildChangeDetails(previous, current);
 
       if (changes.length) {
@@ -1466,7 +1599,7 @@
       const first = history[0];
       const last = history[history.length - 1];
       if (!first.assessment_version || first.assessment_version !== last.assessment_version || [first,last].some(entry => window.VectoraJourney.assessmentLevel(entry.level) === 'unknown')) {
-        return { label: 'Not comparable', className: 'trend-pending' };
+        return { label: 'Overall trend unavailable', className: 'trend-pending' };
       }
       const delta = levelRank(last.level) - levelRank(first.level);
       if (delta > 0) {
@@ -1559,18 +1692,12 @@
         });
       }
       document.body.classList.toggle("no-saves", !items.length);
+      document.getElementById('watch-heading').textContent = items.length ? 'Your watchlist' : 'Track Solana token changes over time';
       window.dispatchEvent(new Event("vectora:saved"));
       updateFilterCounts(items);
       if (!items.length) {
         watchlistState.textContent = '';
-        watchlistGrid.innerHTML = `
-          <div class="empty-state">
-            <img src="./assets/vx-star.svg" alt="" width="130" height="130">
-            <h2>Save your first token</h2>
-            <p>Run a check and choose “Save for change checks” to keep a dated report here.</p>
-            <a href="./#trust-check" class="btn gold">Check a token →</a>
-          </div>
-        `;
+        watchlistGrid.replaceChildren();
         return;
       }
 
@@ -1621,14 +1748,14 @@
               </div>
               <div class="status-stack">
                 <div class="card-tools">
-                  <button class="icon-btn" type="button" data-refresh-key="${watchKey}" aria-label="Refresh token report" title="Refresh token report">${refreshIconHtml()}</button>
+                  <button class="icon-btn" type="button" data-refresh-key="${watchKey}" aria-label="Refresh token report" title="Refresh token report">${refreshIconHtml()}Refresh token report</button>
                   <button class="share-btn" type="button" data-share-url="${reportUrl}" aria-label="${shareLabel}" title="${shareLabel}">${shareIconHtml()}</button>
                 </div>
                 ${String(title).toLowerCase().includes(level+' caution') ? '' : `<div class="status-badge ${badgeClass(level)}">${level}</div>`}
                 ${scheduled ? '<div class="change-badge scheduled-badge">Scheduled</div>' : ''}
 
-                <div class="change-badge ${changeState.className}">${changeState.label}</div>
-                ${historyCount > 1 ? `<div class="change-badge ${trend.className}">${trend.label}</div>` : ''}
+                <div class="change-badge ${changeState.className}">${changeState.badge || changeState.label}</div>
+                ${historyCount > 1 && !changeState.badge ? `<div class="change-badge ${trend.className}">${trend.label}</div>` : ''}
               </div>
             </div>
             <div class="address">${item.address}</div>

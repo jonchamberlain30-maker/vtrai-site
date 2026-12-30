@@ -32,7 +32,7 @@
       "@type": "Article",
       "headline": "What changed between two Solana token checks?",
       "datePublished": "2026-09-08",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "description": "Compare two wrapped SOL reports from September and November 2026. See which mint permissions matched, which checks failed and how to repeat the comparison.",
       "author": {
         "@type": "Organization",
@@ -107,7 +107,7 @@
       <section class="hero" id="compare-checks">
         <div class="eyebrow">Vectora research · Wrapped SOL</div>
         <h1>What changed between two Solana token checks?</h1>
-        <p class="lead">Match the full mint address, then compare each field from the same source at both times. If one reading is missing, you can’t tell whether that field changed.</p>
+        <p class="lead">To track changes to one Solana token, save its first report in <a href="./watchlist.html">Vectora Watchlist</a> and refresh the same mint later. Here’s what we could verify from two wrapped SOL checks 79 days apart.</p>
       </section>
 
       <section class="card">
@@ -117,7 +117,7 @@
         <div class="grid">
           <div class="fact">
             <h3><time datetime="2026-09-12T10:51:59Z">12 September 2026</time></h3>
-            <p>10:51:59 UTC · Slot <code>446411181</code></p>
+            <p>Report at 10:51:59 UTC · Slot <code>446411181</code></p>
             <dl class="observations">
               <dt>Mint authority</dt><dd>None</dd>
               <dt>Freeze authority</dt><dd>None</dd>
@@ -126,7 +126,7 @@
           </div>
           <div class="fact">
             <h3><time datetime="2026-11-30T19:33:07.477Z">30 November 2026</time></h3>
-            <p>19:33:07 UTC · Slot <code>475880940</code></p>
+            <p>Report at 19:33:07 UTC · Slot <code>475880940</code></p>
             <dl class="observations">
               <dt>Mint authority</dt><dd>None</dd>
               <dt>Freeze authority</dt><dd>None</dd>
@@ -134,23 +134,28 @@
             </dl>
           </div>
         </div>
-        <p class="note"><strong>What stayed unknown?</strong> GoPlus was unavailable both times. Neither report established whether the metadata could be edited or whether the token had a non-transferable restriction. The September report also lacked a liquidity figure for the exact market.</p>
-        <p>These are two historical tests by Vectora. The times above are report times. The slots identify the finalized Solana RPC reads, which both returned <code>null</code> for the two authority fields. The September read took place at 10:51:48 UTC, 11 seconds before the report.</p>
+        <h3>Did liquidity increase?</h3>
+        <p>September’s report had no pool liquidity figure. November’s report showed <strong>$18,017,870</strong> for one Orca pool. Treating September’s blank as zero would turn a gap in the data into an apparent $18 million increase. With only one reading, the change is unknown.</p>
+        <p>November pool <code>Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE</code></p>
+        <p class="note"><strong>What stayed unknown?</strong> GoPlus was unavailable both times. Neither report established whether the metadata could be edited or whether the token had a non-transferable restriction.</p>
+        <p>Vectora ran these two historical tests. The finalized Solana RPC reads at 10:51:48 UTC on 12 September and 19:33:07 UTC on 30 November both returned <code>null</code> for the two authorities. The figures describe those moments only.</p>
+        <p><a href="./wrapped-sol-checks.csv" download>Download the two observations (CSV)</a> with the full mint, report times, source times, slots, pool and links to the underlying data.</p>
         <div class="cta">
           <a class="btn gold tracked" data-label="example_discovery_001_checker" href="./?discovery=example_discovery_001#trust-check">Check your own mint</a>
-          <a class="btn secondary tracked" data-label="example_discovery_001_receipt" href="./report.html?receipt=daaf2196be5db2e0892ac0ef68c5fd3fbd6736da524244977b7d33182b01019f&amp;discovery=example_discovery_001">View the September report</a>
+          <a class="btn secondary tracked" data-label="example_discovery_001_receipt" href="./report.html?receipt=daaf2196be5db2e0892ac0ef68c5fd3fbd6736da524244977b7d33182b01019f&amp;discovery=example_discovery_001">September report</a>
+          <a class="btn secondary" href="./report.html?receipt=d8841a6846e6e3fe3084e4446efe7661a2e4bb5da911cd50bfce26afc9ea2295">November report</a>
         </div>
       </section>
 
       <section class="card">
-        <h2>How to compare your own reports</h2>
+        <h2>How to track your own Solana token over time</h2>
         <ol class="sources">
-          <li>Start with the <a href="./solana-token-checker.html">Solana token checker</a>. Save the mint, network and question. For liquidity, also save the pool address and currency.</li>
-          <li>On your next check, record the source, time and slot if available. Compare only readings for the same field and scope.</li>
-          <li>Label each field changed, unchanged or unknown. If a provider starts responding again, record that separately.</li>
+          <li>Enter the full mint in the <a href="./solana-token-checker.html">Solana token checker</a>. On the report, select <strong>Save for change checks</strong>.</li>
+          <li>Open <a href="./watchlist.html">Vectora Watchlist</a> in the same browser later and choose <strong>Refresh token report</strong>. Reopening a saved receipt only shows the earlier result.</li>
+          <li>Read the comparison scope. <strong>Finalized mint controls only</strong> covers mint and freeze authorities. To investigate liquidity separately, match the pool, currency, source and time in each report.</li>
         </ol>
         <p>For example, if yesterday’s freeze authority was unknown and today’s is none, you know more today. To show when an authority was removed, you would need the transaction that removed it.</p>
-        <p>In Vectora, choose <strong>Save for change checks</strong> on your report. Next time, open <a href="./watchlist.html">Watchlist</a> in the same browser and choose <strong>Refresh token report</strong>. If you see “Finalized mint controls only”, the comparison covers mint and freeze authorities. Liquidity and other conditions remain outside that comparison.</p>
+        <p><a href="./watchlist.html#track-a-mint">See how to save and export your checks</a></p>
       </section>
 
       <section class="card">
